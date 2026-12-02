@@ -400,7 +400,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -662,7 +662,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -924,7 +924,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -1186,7 +1186,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -1508,7 +1508,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -1790,7 +1790,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -2026,7 +2026,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
@@ -2342,7 +2342,7 @@ class DefaultApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
             $headers,
             $httpBody
         );
