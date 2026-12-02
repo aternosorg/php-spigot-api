@@ -304,12 +304,13 @@ $project = $version->fetchProject();
 ## Updating the generated code
 Update the generated code by installing the [openapi generator](https://openapi-generator.tech/docs/installation) and running:
 ```bash
-openapi-generator-cli generate -c config.yaml
+composer generate
 ```
 
-**The generated code has to be patched afterwards.** The endpoints of the Spigot API are defined as
-`/index.php?action=...`, so all other query parameters have to be appended with `&`, but the generator uses `?`.
-After generating, replace every `"?{$query}"` with `"&{$query}"` in `src/Api/DefaultApi.php`.
+This runs `openapi-generator-cli generate -c config.yaml` and patches the generated code afterwards.
+The endpoints of the Spigot API are defined as `/index.php?action=...`, so all other query parameters have to be appended with `&`, but the generator uses `?`.
+The script `scripts/patch-generated-code.php` replaces every `"?{$query}"` with `"&{$query}"` in `src/Api/DefaultApi.php`.
+If the code was generated without `composer generate`, run `composer patch-generated-code` afterwards.
 The unit test `testQueryParametersAreAppendedToTheActionParameter` fails if this patch is missing.
 
 ## Tests
