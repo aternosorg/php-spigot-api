@@ -39,5 +39,16 @@
         "psr-4": {
             "Aternos\\SpigotApi\\Tests\\": "tests/"
         }
+    },
+    "scripts": {
+        "generate": [
+            "openapi-generator-cli generate -c config.yaml",
+            "@patch-generated-code"
+        ],
+        "patch-generated-code": "@php scripts/patch-generated-code.php"
+    },
+    "scripts-descriptions": {
+        "generate": "Generates the code in src/Api and src/Model with the OpenAPI generator and patches it",
+        "patch-generated-code": "Patches the generated code so query parameters are appended to the action parameter"
     }
 }
