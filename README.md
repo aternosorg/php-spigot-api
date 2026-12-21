@@ -408,7 +408,7 @@ Update the generated code by installing the [openapi generator](https://openapi-
 composer generate
 ```
 
-This runs `openapi-generator-cli generate -c config.yaml` and patches the generated code afterwards.
+This runs `openapi-generator generate -c config.yaml` and patches the generated code afterwards.
 The endpoints of the Spigot API are defined as `/index.php?action=...`, so all other query parameters have to be appended with `&`, but the generator uses `?`.
 The script `scripts/patch-generated-code.php` replaces every `"?{$query}"` with `"&{$query}"` in `src/Api/DefaultApi.php`.
 If the code was generated without `composer generate`, run `composer patch-generated-code` afterwards.
