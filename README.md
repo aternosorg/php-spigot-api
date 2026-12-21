@@ -385,10 +385,14 @@ The wrappers now use the names of the API actions, so that resource updates and 
 | `getVersion()` | `getResourceUpdate()` |
 | `getProjectVersions()` | `getResourceUpdates()` |
 | `getAuthorProjects()` | `getResourcesByAuthor()` |
+| `getProjectResourceVersions()` | `getResourceVersions()` |
 | `Project::fetchVersions()` | `Resource::fetchResourceUpdates()` |
 | `Author::fetchProjects()` | `Author::fetchResources()` |
 | `Version::fetchProject()` | `ResourceUpdate::fetchResource()` |
 | `Version::getProjectId()` | `ResourceUpdate::getResourceId()` |
+| `ResourceVersion::fetchProject()` | `ResourceVersion::fetchResource()` |
+| `ResourceVersion::fetchUpdate()` | `ResourceVersion::fetchResourceUpdate()` |
+| `ResourceVersion::getProjectId()` | `ResourceVersion::getResourceId()` |
 
 ## Updating the generated code
 Update the generated code by installing the [openapi generator](https://openapi-generator.tech/docs/installation) and running:
