@@ -249,6 +249,14 @@ foreach ($projects as $project) {
 
 ## Resource Updates / Project Versions
 
+SpigotMC has two kinds of versions:
+- A **resource update** is a post on the "Updates" tab with a title and a changelog message.
+  The wrappers call these `Version` for historical reasons (`getVersion()`, `getProjectVersions()`).
+- A **resource version** is a released file with a version string, download count and release date (`ResourceVersion`).
+  Every update belongs to a version, but not every version has an update, e.g. the initial release.
+
+Use updates for changelogs and resource versions for a complete list of releases.
+
 ### getProjectVersions()
 [XenforoResourceManagerAPI#getResourceUpdates](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourceupdates)
 
@@ -299,6 +307,48 @@ $projectId = $version->getProjectId();
 
 // fetch the project from the API as a Project wrapper (sends a request)
 $project = $version->fetchProject();
+```
+
+### getProjectResourceVersions()
+[XenforoResourceManagerAPI#getResourceVersions](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourceversions)
+
+To fetch paginated resource versions for a project, including versions without an update, use `getProjectResourceVersions()` or `$project->fetchResourceVersions()`.
+
+**Parameters**
+- `int $id`. Required. The numeric id of the project.
+- `int $page = 1`. Optional. Default: 1. The page number to retrieve. Items are paginated at 10 results per page.
+- `?ResourceVersionOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceVersionOrder` enum.
+- `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
+
+```php
+use Aternos\SpigotApi\Client\ResourceVersionOrder;
+use Aternos\SpigotApi\Client\SortDirection;
+
+$resourceVersions = $spigotClient->getProjectResourceVersions(2, 1, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+foreach ($resourceVersions as $resourceVersion) {
+    echo $resourceVersion->getVersion() . PHP_EOL;
+}
+```
+
+### getResourceVersion()
+[XenforoResourceManagerAPI#getResourceVersion](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourceversion)
+
+To fetch a specific resource version by its id (not the id of its update), use `getResourceVersion()`.
+
+**Parameters**
+- `int $id`. Required. The numeric id of the resource version.
+
+```php
+$resourceVersion = $spigotClient->getResourceVersion(348709);
+
+// false if this version was released without an update
+$resourceVersion->hasUpdate();
+
+// fetch the update as a Version wrapper, null if there is none (sends a request)
+$version = $resourceVersion->fetchUpdate();
+
+// fetch the project from the API as a Project wrapper (sends a request)
+$project = $resourceVersion->fetchProject();
 ```
 
 ## Updating the generated code

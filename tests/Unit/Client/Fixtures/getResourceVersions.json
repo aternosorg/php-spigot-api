@@ -1,0 +1,20 @@
+[
+    {
+        "id": "224387",
+        "resource_id": "57242",
+        "update_id": "227294",
+        "version": "1.0.0",
+        "download_count": "458",
+        "release_date": "1527527040",
+        "external_download_url": ""
+    },
+    {
+        "id": "224512",
+        "resource_id": "57242",
+        "update_id": null,
+        "version": "1.0.1",
+        "download_count": "312",
+        "release_date": "1527613440",
+        "external_download_url": ""
+    }
+]
