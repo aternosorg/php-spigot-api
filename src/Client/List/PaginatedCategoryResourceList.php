@@ -17,34 +17,34 @@ class PaginatedCategoryResourceList extends PaginatedList
 
     protected SpigotAPIClient $client;
     protected Category $category;
+    protected ?int $limit;
     protected ?ResourceOrder $order;
     protected ?SortDirection $direction;
-    protected ?int $limit;
 
     /**
      * @param SpigotAPIClient $client
      * @param Category $category
      * @param int $page
      * @param ResourceModel[] $resources
+     * @param int|null $limit
      * @param ResourceOrder|null $order
      * @param SortDirection|null $direction
-     * @param int|null $limit
      */
     public function __construct(
         SpigotAPIClient $client,
         Category        $category,
         int             $page,
         array           $resources,
+        ?int            $limit = null,
         ?ResourceOrder  $order = null,
         ?SortDirection  $direction = null,
-        ?int            $limit = null,
     )
     {
         $this->client = $client;
         $this->category = $category;
+        $this->limit = $limit;
         $this->order = $order;
         $this->direction = $direction;
-        $this->limit = $limit;
 
         $hits = count($resources);
         $wrappedResources = array_map(fn(ResourceModel $resource) => new Resource($this->client, $resource), $resources);
@@ -54,6 +54,6 @@ class PaginatedCategoryResourceList extends PaginatedList
 
     public function getPage(int $page): static
     {
-        return $this->client->listResourcesForCategory($this->category, $page, $this->order, $this->direction, $this->limit);
+        return $this->client->listResourcesForCategory($this->category, $page, $this->limit, $this->order, $this->direction);
     }
 }

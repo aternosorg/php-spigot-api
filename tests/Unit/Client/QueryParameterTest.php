@@ -32,7 +32,7 @@ class QueryParameterTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $this->apiClient->listResources(2, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+        $this->apiClient->listResources(2, order: ResourceOrder::DOWNLOAD_COUNT, direction: SortDirection::DESC);
 
         $uri = $history[0]['request']->getUri();
         $this->assertSame(1, substr_count((string)$uri, "?"));

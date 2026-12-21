@@ -20,7 +20,7 @@ class ClientTest extends TestCase
 {
     public function testListResourcesOrderedByDownloadCount(): void
     {
-        $firstPage = $this->apiClient->listResources(1, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+        $firstPage = $this->apiClient->listResources(1, order: ResourceOrder::DOWNLOAD_COUNT, direction: SortDirection::DESC);
         $secondPage = $firstPage->getNextPage();
 
         // collect the download counts of all resources from both pages
@@ -41,7 +41,7 @@ class ClientTest extends TestCase
 
     public function testGetResourceUpdatesOrderedByPostDate(): void
     {
-        $firstPage = $this->apiClient->getResourceUpdates(2, 1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+        $firstPage = $this->apiClient->getResourceUpdates(2, 1, order: ResourceUpdateOrder::POST_DATE, direction: SortDirection::DESC);
         $secondPage = $firstPage->getNextPage();
 
         // collect the post dates of all resource updates from both pages

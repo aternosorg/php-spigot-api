@@ -191,7 +191,7 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $resourceList = $this->apiClient->listResources(2, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+        $resourceList = $this->apiClient->listResources(2, order: ResourceOrder::DOWNLOAD_COUNT, direction: SortDirection::DESC);
         $this->assertValidPaginatedList($resourceList);
 
         $request = $history[0]['request'];
@@ -214,7 +214,7 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $resourceList = $this->apiClient->listResourcesForCategory(Category::SPIGOT, 1, ResourceOrder::LAST_UPDATE, SortDirection::ASC);
+        $resourceList = $this->apiClient->listResourcesForCategory(Category::SPIGOT, 1, order: ResourceOrder::LAST_UPDATE, direction: SortDirection::ASC);
         $this->assertValidPaginatedList($resourceList);
 
         $request = $history[0]['request'];
@@ -237,7 +237,7 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $resourceUpdates = $this->apiClient->getResourceUpdates(2, 1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+        $resourceUpdates = $this->apiClient->getResourceUpdates(2, 1, order: ResourceUpdateOrder::POST_DATE, direction: SortDirection::DESC);
         $this->assertValidPaginatedList($resourceUpdates);
 
         $request = $history[0]['request'];
@@ -301,7 +301,7 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $this->apiClient->getResourceVersions(57242, 2, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+        $this->apiClient->getResourceVersions(57242, 2, order: ResourceVersionOrder::RELEASE_DATE, direction: SortDirection::DESC);
 
         $request = $history[0]['request'];
         $queryParameters = Query::parse($request->getUri()->getQuery());

@@ -30,12 +30,12 @@ class PaginatedResourceVersionListTest extends TestCase
     {
         $mockedApiClient = $this->createMock(SpigotAPIClient::class);
 
-        $page1 = new PaginatedResourceVersionList($mockedApiClient, 100, 1, [new ResourceVersionModel(['id' => 1, 'resource_id' => 100])], ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
-        $page2 = new PaginatedResourceVersionList($mockedApiClient, 100, 2, [new ResourceVersionModel(['id' => 2, 'resource_id' => 100])], ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+        $page1 = new PaginatedResourceVersionList($mockedApiClient, 100, 1, [new ResourceVersionModel(['id' => 1, 'resource_id' => 100])], null, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+        $page2 = new PaginatedResourceVersionList($mockedApiClient, 100, 2, [new ResourceVersionModel(['id' => 2, 'resource_id' => 100])], null, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
 
         $mockedApiClient->expects($this->once())
             ->method('getResourceVersions')
-            ->with(100, 2, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC)
+            ->with(100, 2, null, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC)
             ->willReturn($page2);
 
         $this->assertSame($page2, $page1->getNextPage());
