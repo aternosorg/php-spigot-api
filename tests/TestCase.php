@@ -3,9 +3,9 @@
 namespace Aternos\SpigotApi\Tests;
 
 use Aternos\SpigotApi\Client\List\PaginatedList;
-use Aternos\SpigotApi\Client\Project;
+use Aternos\SpigotApi\Client\Resource;
+use Aternos\SpigotApi\Client\ResourceUpdate;
 use Aternos\SpigotApi\Client\SpigotAPIClient;
-use Aternos\SpigotApi\Client\Version;
 use Aternos\SpigotApi\Model\Author;
 use Aternos\SpigotApi\Model\ResourceAuthor;
 use Aternos\SpigotApi\Model\ResourceCategory;
@@ -57,39 +57,39 @@ class TestCase extends PHPUnitTestCase
         $this->assertNotNull($category->getDescription());
     }
 
-    protected function assertValidProject(Project $project): void
+    protected function assertValidResource(Resource $resource): void
     {
-        $this->assertNotNull($project->getStats());
-        $this->assertValidStats($project->getStats());
+        $this->assertNotNull($resource->getStats());
+        $this->assertValidStats($resource->getStats());
 
-        $this->assertNotNull($project->getAuthor());
-        $this->assertValidResourceAuthor($project->getAuthor());
+        $this->assertNotNull($resource->getAuthor());
+        $this->assertValidResourceAuthor($resource->getAuthor());
 
-        $this->assertNotNull($project->getId());
-        $this->assertNotNull($project->getTitle());
-        $this->assertNotNull($project->getTag());
-        $this->assertNotNull($project->getCurrentVersion());
-        // $project->getNativeMinecraftVersion() can be null
-        // $this->assertNotNull($project->getSupportedMinecraftVersions()) can be null or empty
-        $this->assertNotNull($project->getIconLink());
-        $this->assertNotNull($project->getExternalDownloadUrl());
-        $this->assertNotNull($project->getDescription());
-        $this->assertNotNull($project->getFirstRelease());
-        $this->assertNotNull($project->getLastUpdate());
-        $this->assertNotNull($project->getSourceCodeUrl());
-        $this->assertNotNull($project->getDonateUrl());
+        $this->assertNotNull($resource->getId());
+        $this->assertNotNull($resource->getTitle());
+        $this->assertNotNull($resource->getTag());
+        $this->assertNotNull($resource->getCurrentVersion());
+        // $resource->getNativeMinecraftVersion() can be null
+        // $this->assertNotNull($resource->getSupportedMinecraftVersions()) can be null or empty
+        $this->assertNotNull($resource->getIconLink());
+        $this->assertNotNull($resource->getExternalDownloadUrl());
+        $this->assertNotNull($resource->getDescription());
+        $this->assertNotNull($resource->getFirstRelease());
+        $this->assertNotNull($resource->getLastUpdate());
+        $this->assertNotNull($resource->getSourceCodeUrl());
+        $this->assertNotNull($resource->getDonateUrl());
     }
 
-    protected function assertValidVersion(Version $version): void
+    protected function assertValidResourceUpdate(ResourceUpdate $resourceUpdate): void
     {
-        $this->assertNotNull($version->getId());
-        $this->assertNotNull($version->getProjectId());
-        $this->assertNotNull($version->getId());
-        $this->assertNotNull($version->getResourceId());
-        $this->assertNotNull($version->getDownloadCount());
-        $this->assertNotNull($version->getTitle());
-        $this->assertNotNull($version->getMessage());
-        $this->assertNotNull($version->getPostDate());
+        $this->assertNotNull($resourceUpdate->getId());
+        $this->assertNotNull($resourceUpdate->getResourceId());
+        $this->assertNotNull($resourceUpdate->getId());
+        $this->assertNotNull($resourceUpdate->getResourceId());
+        $this->assertNotNull($resourceUpdate->getDownloadCount());
+        $this->assertNotNull($resourceUpdate->getTitle());
+        $this->assertNotNull($resourceUpdate->getMessage());
+        $this->assertNotNull($resourceUpdate->getPostDate());
     }
 
     protected function assertValidPaginatedList(PaginatedList $list): void

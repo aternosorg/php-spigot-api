@@ -37,7 +37,7 @@ class AuthorTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testFetchProjects(): void
+    public function testFetchResources(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourcesByAuthor.json")),
@@ -45,13 +45,13 @@ class AuthorTest extends TestCase
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
         $author = new Author($this->apiClient, $this->getAuthorModel());
 
-        $projects = $author->fetchProjects();
-        $this->assertNotNull($projects);
-        $this->assertNotEmpty($projects);
+        $resources = $author->fetchResources();
+        $this->assertNotNull($resources);
+        $this->assertNotEmpty($resources);
 
-        foreach ($projects as $project) {
-            $this->assertValidProject($project);
-            $this->assertEquals($author->getId(), $project->getAuthor()->getId());
+        foreach ($resources as $resource) {
+            $this->assertValidResource($resource);
+            $this->assertEquals($author->getId(), $resource->getAuthor()->getId());
         }
     }
 }

@@ -4,117 +4,117 @@ namespace Aternos\SpigotApi\Tests\Integration\Client;
 
 use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\Category;
-use Aternos\SpigotApi\Client\List\PaginatedAuthorProjectList;
-use Aternos\SpigotApi\Client\List\PaginatedCategoryProjectList;
-use Aternos\SpigotApi\Client\List\PaginatedProjectList;
-use Aternos\SpigotApi\Client\List\PaginatedVersionList;
-use Aternos\SpigotApi\Client\Project;
-use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\List\PaginatedAuthorResourceList;
+use Aternos\SpigotApi\Client\List\PaginatedCategoryResourceList;
+use Aternos\SpigotApi\Client\List\PaginatedResourceList;
+use Aternos\SpigotApi\Client\List\PaginatedResourceUpdateList;
+use Aternos\SpigotApi\Client\Resource;
+use Aternos\SpigotApi\Client\ResourceOrder;
+use Aternos\SpigotApi\Client\ResourceUpdate;
+use Aternos\SpigotApi\Client\ResourceUpdateOrder;
 use Aternos\SpigotApi\Client\SortDirection;
-use Aternos\SpigotApi\Client\Version;
-use Aternos\SpigotApi\Client\VersionOrder;
 use Aternos\SpigotApi\Tests\TestCase;
 use PHPUnit\Framework\Attributes\TestWith;
 
 class ClientTest extends TestCase
 {
-    public function testListProjectsOrderedByDownloadCount(): void
+    public function testListResourcesOrderedByDownloadCount(): void
     {
-        $firstPage = $this->apiClient->listProjects(1, ProjectOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+        $firstPage = $this->apiClient->listResources(1, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
         $secondPage = $firstPage->getNextPage();
 
-        // collect the download counts of all projects from both pages
+        // collect the download counts of all resources from both pages
         $downloadCounts = [];
-        foreach ($firstPage as $project) {
-            $downloadCounts[] = $project->getStats()->getDownloads();
+        foreach ($firstPage as $resource) {
+            $downloadCounts[] = $resource->getStats()->getDownloads();
         }
-        foreach ($secondPage as $project) {
-            $downloadCounts[] = $project->getStats()->getDownloads();
+        foreach ($secondPage as $resource) {
+            $downloadCounts[] = $resource->getStats()->getDownloads();
         }
         $this->assertNotEmpty($downloadCounts);
 
-        // each project must have at least as many downloads as the next one
+        // each resource must have at least as many downloads as the next one
         for ($i = 0; $i < count($downloadCounts) - 1; $i++) {
             $this->assertGreaterThanOrEqual($downloadCounts[$i + 1], $downloadCounts[$i]);
         }
     }
 
-    public function testGetProjectVersionsOrderedByPostDate(): void
+    public function testGetResourceUpdatesOrderedByPostDate(): void
     {
-        $firstPage = $this->apiClient->getProjectVersions(2, 1, VersionOrder::POST_DATE, SortDirection::DESC);
+        $firstPage = $this->apiClient->getResourceUpdates(2, 1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
         $secondPage = $firstPage->getNextPage();
 
-        // collect the post dates of all versions from both pages
+        // collect the post dates of all resource updates from both pages
         $postDates = [];
-        foreach ($firstPage as $version) {
-            $postDates[] = $version->getPostDate();
+        foreach ($firstPage as $resourceUpdate) {
+            $postDates[] = $resourceUpdate->getPostDate();
         }
-        foreach ($secondPage as $version) {
-            $postDates[] = $version->getPostDate();
+        foreach ($secondPage as $resourceUpdate) {
+            $postDates[] = $resourceUpdate->getPostDate();
         }
         $this->assertNotEmpty($postDates);
 
-        // each version must have been posted at the same time or after the next one
+        // each resource update must have been posted at the same time or after the next one
         for ($i = 0; $i < count($postDates) - 1; $i++) {
             $this->assertGreaterThanOrEqual($postDates[$i + 1], $postDates[$i]);
         }
     }
 
-    public function testListProjects(): void
+    public function testListResources(): void
     {
-        $paginatedProjectList = $this->apiClient->listProjects();
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
+        $paginatedResourceList = $this->apiClient->listResources();
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
 
-        $firstProjectOfPages = [];
+        $firstResourceOfPages = [];
         for ($i = 0; $i < 3; $i++) {
-            $this->assertInstanceOf(PaginatedProjectList::class, $paginatedProjectList);
-            $this->assertNotEmpty($paginatedProjectList->getResults());
-            $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+            $this->assertInstanceOf(PaginatedResourceList::class, $paginatedResourceList);
+            $this->assertNotEmpty($paginatedResourceList->getResults());
+            $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-            $firstProjectOfPages[$i] = $paginatedProjectList[0];
+            $firstResourceOfPages[$i] = $paginatedResourceList[0];
 
-            foreach ($paginatedProjectList as $project) {
-                $this->assertNotNull($project);
-                $this->assertInstanceOf(Project::class, $project);
+            foreach ($paginatedResourceList as $resource) {
+                $this->assertNotNull($resource);
+                $this->assertInstanceOf(Resource::class, $resource);
             }
 
-            $paginatedProjectList = $paginatedProjectList->getNextPage();
+            $paginatedResourceList = $paginatedResourceList->getNextPage();
         }
 
         for ($i = 2; $i >= 0; $i--) {
-            $this->assertTrue($paginatedProjectList->hasPreviousPage());
-            $paginatedProjectList = $paginatedProjectList->getPreviousPage();
+            $this->assertTrue($paginatedResourceList->hasPreviousPage());
+            $paginatedResourceList = $paginatedResourceList->getPreviousPage();
 
-            $this->assertInstanceOf(PaginatedProjectList::class, $paginatedProjectList);
-            $this->assertNotEmpty($paginatedProjectList->getResults());
-            $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+            $this->assertInstanceOf(PaginatedResourceList::class, $paginatedResourceList);
+            $this->assertNotEmpty($paginatedResourceList->getResults());
+            $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-            $this->assertEquals($firstProjectOfPages[$i]->getId(), $paginatedProjectList[0]->getId());
+            $this->assertEquals($firstResourceOfPages[$i]->getId(), $paginatedResourceList[0]->getId());
 
-            foreach ($paginatedProjectList as $project) {
-                $this->assertNotNull($project);
-                $this->assertInstanceOf(Project::class, $project);
+            foreach ($paginatedResourceList as $resource) {
+                $this->assertNotNull($resource);
+                $this->assertInstanceOf(Resource::class, $resource);
             }
         }
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
     }
 
-    public function testGetProjectVersions(): void
+    public function testGetResourceUpdates(): void
     {
-        $paginatedVersionList = $this->apiClient->getProjectVersions(2);
+        $paginatedVersionList = $this->apiClient->getResourceUpdates(2);
         $this->assertFalse($paginatedVersionList->hasPreviousPage());
 
         $firstVersionOfPages = [];
         for ($i = 0; $i < 3; $i++) {
-            $this->assertInstanceOf(PaginatedVersionList::class, $paginatedVersionList);
+            $this->assertInstanceOf(PaginatedResourceUpdateList::class, $paginatedVersionList);
             $this->assertNotEmpty($paginatedVersionList->getResults());
             $this->assertGreaterThan(1, $paginatedVersionList->getHits());
 
             $firstVersionOfPages[$i] = $paginatedVersionList[0];
 
-            foreach ($paginatedVersionList as $version) {
-                $this->assertNotNull($version);
-                $this->assertInstanceOf(Version::class, $version);
+            foreach ($paginatedVersionList as $resourceUpdate) {
+                $this->assertNotNull($resourceUpdate);
+                $this->assertInstanceOf(ResourceUpdate::class, $resourceUpdate);
             }
 
             $paginatedVersionList = $paginatedVersionList->getNextPage();
@@ -124,57 +124,57 @@ class ClientTest extends TestCase
             $this->assertTrue($paginatedVersionList->hasPreviousPage());
             $paginatedVersionList = $paginatedVersionList->getPreviousPage();
 
-            $this->assertInstanceOf(PaginatedVersionList::class, $paginatedVersionList);
+            $this->assertInstanceOf(PaginatedResourceUpdateList::class, $paginatedVersionList);
             $this->assertNotEmpty($paginatedVersionList->getResults());
             $this->assertGreaterThan(1, $paginatedVersionList->getHits());
 
             $this->assertEquals($firstVersionOfPages[$i]->getId(), $paginatedVersionList[0]->getId());
 
-            foreach ($paginatedVersionList as $version) {
-                $this->assertNotNull($version);
-                $this->assertInstanceOf(Version::class, $version);
+            foreach ($paginatedVersionList as $resourceUpdate) {
+                $this->assertNotNull($resourceUpdate);
+                $this->assertInstanceOf(ResourceUpdate::class, $resourceUpdate);
             }
         }
         $this->assertFalse($paginatedVersionList->hasPreviousPage());
     }
 
-    public function testGetAuthorProjects(): void
+    public function testGetResourcesByAuthor(): void
     {
-        $paginatedProjectList = $this->apiClient->getAuthorProjects(6643);
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
+        $paginatedResourceList = $this->apiClient->getResourcesByAuthor(6643);
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
 
-        $firstProjectOfPages = [];
+        $firstResourceOfPages = [];
         for ($i = 0; $i < 3; $i++) {
-            $this->assertInstanceOf(PaginatedAuthorProjectList::class, $paginatedProjectList);
-            $this->assertNotEmpty($paginatedProjectList->getResults());
-            $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+            $this->assertInstanceOf(PaginatedAuthorResourceList::class, $paginatedResourceList);
+            $this->assertNotEmpty($paginatedResourceList->getResults());
+            $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-            $firstProjectOfPages[$i] = $paginatedProjectList[0];
+            $firstResourceOfPages[$i] = $paginatedResourceList[0];
 
-            foreach ($paginatedProjectList as $project) {
-                $this->assertNotNull($project);
-                $this->assertInstanceOf(Project::class, $project);
+            foreach ($paginatedResourceList as $resource) {
+                $this->assertNotNull($resource);
+                $this->assertInstanceOf(Resource::class, $resource);
             }
 
-            $paginatedProjectList = $paginatedProjectList->getNextPage();
+            $paginatedResourceList = $paginatedResourceList->getNextPage();
         }
 
         for ($i = 2; $i >= 0; $i--) {
-            $this->assertTrue($paginatedProjectList->hasPreviousPage());
-            $paginatedProjectList = $paginatedProjectList->getPreviousPage();
+            $this->assertTrue($paginatedResourceList->hasPreviousPage());
+            $paginatedResourceList = $paginatedResourceList->getPreviousPage();
 
-            $this->assertInstanceOf(PaginatedAuthorProjectList::class, $paginatedProjectList);
-            $this->assertNotEmpty($paginatedProjectList->getResults());
-            $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+            $this->assertInstanceOf(PaginatedAuthorResourceList::class, $paginatedResourceList);
+            $this->assertNotEmpty($paginatedResourceList->getResults());
+            $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-            $this->assertEquals($firstProjectOfPages[$i]->getId(), $paginatedProjectList[0]->getId());
+            $this->assertEquals($firstResourceOfPages[$i]->getId(), $paginatedResourceList[0]->getId());
 
-            foreach ($paginatedProjectList as $project) {
-                $this->assertNotNull($project);
-                $this->assertInstanceOf(Project::class, $project);
+            foreach ($paginatedResourceList as $resource) {
+                $this->assertNotNull($resource);
+                $this->assertInstanceOf(Resource::class, $resource);
             }
         }
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
     }
 
     #[TestWith([Category::BUNGEE_SPIGOT], Category::BUNGEE_SPIGOT->name)]
@@ -205,101 +205,101 @@ class ClientTest extends TestCase
     #[TestWith([Category::UNIVERSAL], Category::UNIVERSAL->name)]
     #[TestWith([Category::WEB], Category::WEB->name)]
     #[TestWith([Category::TRIAL_DATA_PACK], Category::TRIAL_DATA_PACK->name)]
-    public function testListProjectsForCategory(Category $category): void
+    public function testListResourcesForCategory(Category $category): void
     {
         // only the first page is requested for each category to keep the number of requests low,
-        // pagination is tested in testListProjectsForCategoryPagination
-        $paginatedProjectList = $this->apiClient->listProjectsForCategory($category);
-        $this->assertInstanceOf(PaginatedCategoryProjectList::class, $paginatedProjectList);
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
-        $this->assertNotEmpty($paginatedProjectList->getResults());
-        $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+        // pagination is tested in testListResourcesForCategoryPagination
+        $paginatedResourceList = $this->apiClient->listResourcesForCategory($category);
+        $this->assertInstanceOf(PaginatedCategoryResourceList::class, $paginatedResourceList);
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
+        $this->assertNotEmpty($paginatedResourceList->getResults());
+        $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-        foreach ($paginatedProjectList as $project) {
-            $this->assertNotNull($project);
-            $this->assertInstanceOf(Project::class, $project);
+        foreach ($paginatedResourceList as $resource) {
+            $this->assertNotNull($resource);
+            $this->assertInstanceOf(Resource::class, $resource);
         }
     }
 
-    public function testListProjectsForCategoryPagination(): void
+    public function testListResourcesForCategoryPagination(): void
     {
-        $paginatedProjectList = $this->apiClient->listProjectsForCategory(Category::SPIGOT);
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
+        $paginatedResourceList = $this->apiClient->listResourcesForCategory(Category::SPIGOT);
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
 
-        $firstProjectOfPages = [];
+        $firstResourceOfPages = [];
         for ($i = 0; $i < 3; $i++) {
-            $this->assertInstanceOf(PaginatedCategoryProjectList::class, $paginatedProjectList);
-            $this->assertNotEmpty($paginatedProjectList->getResults());
-            $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+            $this->assertInstanceOf(PaginatedCategoryResourceList::class, $paginatedResourceList);
+            $this->assertNotEmpty($paginatedResourceList->getResults());
+            $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-            $firstProjectOfPages[$i] = $paginatedProjectList[0];
+            $firstResourceOfPages[$i] = $paginatedResourceList[0];
 
-            foreach ($paginatedProjectList as $project) {
-                $this->assertNotNull($project);
-                $this->assertInstanceOf(Project::class, $project);
+            foreach ($paginatedResourceList as $resource) {
+                $this->assertNotNull($resource);
+                $this->assertInstanceOf(Resource::class, $resource);
             }
 
-            $paginatedProjectList = $paginatedProjectList->getNextPage();
+            $paginatedResourceList = $paginatedResourceList->getNextPage();
         }
 
         for ($i = 2; $i >= 0; $i--) {
-            $this->assertTrue($paginatedProjectList->hasPreviousPage());
-            $paginatedProjectList = $paginatedProjectList->getPreviousPage();
+            $this->assertTrue($paginatedResourceList->hasPreviousPage());
+            $paginatedResourceList = $paginatedResourceList->getPreviousPage();
 
-            $this->assertInstanceOf(PaginatedCategoryProjectList::class, $paginatedProjectList);
-            $this->assertNotEmpty($paginatedProjectList->getResults());
-            $this->assertGreaterThan(1, $paginatedProjectList->getHits());
+            $this->assertInstanceOf(PaginatedCategoryResourceList::class, $paginatedResourceList);
+            $this->assertNotEmpty($paginatedResourceList->getResults());
+            $this->assertGreaterThan(1, $paginatedResourceList->getHits());
 
-            $this->assertEquals($firstProjectOfPages[$i]->getId(), $paginatedProjectList[0]->getId());
+            $this->assertEquals($firstResourceOfPages[$i]->getId(), $paginatedResourceList[0]->getId());
 
-            foreach ($paginatedProjectList as $project) {
-                $this->assertNotNull($project);
-                $this->assertInstanceOf(Project::class, $project);
+            foreach ($paginatedResourceList as $resource) {
+                $this->assertNotNull($resource);
+                $this->assertInstanceOf(Resource::class, $resource);
             }
         }
-        $this->assertFalse($paginatedProjectList->hasPreviousPage());
+        $this->assertFalse($paginatedResourceList->hasPreviousPage());
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetProject(): void
+    public function testGetResource(): void
     {
-        $project = $this->apiClient->getProject(2);
-        $this->assertNotNull($project);
-        $this->assertEquals("HubKick", $project->getTitle());
-        $this->assertEquals("Send players to lobby on kick. /lobby / hub", $project->getTag());
-        $this->assertEquals(1364368470, $project->getFirstRelease());
+        $resource = $this->apiClient->getResource(2);
+        $this->assertNotNull($resource);
+        $this->assertEquals("HubKick", $resource->getTitle());
+        $this->assertEquals("Send players to lobby on kick. /lobby / hub", $resource->getTag());
+        $this->assertEquals(1364368470, $resource->getFirstRelease());
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetVersionsFromProject(): void
+    public function testGetResourceUpdatesFromResource(): void
     {
-        $project = $this->apiClient->getProject(2);
+        $resource = $this->apiClient->getResource(2);
 
-        $versions = $project->fetchVersions();
-        $this->assertNotNull($versions);
-        $this->assertNotEmpty($versions);
-        foreach ($versions as $version) {
-            $this->assertNotNull($version);
-            $this->assertInstanceOf(Version::class, $version);
-            $this->assertEquals($project, $version->fetchProject());
+        $resourceUpdates = $resource->fetchResourceUpdates();
+        $this->assertNotNull($resourceUpdates);
+        $this->assertNotEmpty($resourceUpdates);
+        foreach ($resourceUpdates as $resourceUpdate) {
+            $this->assertNotNull($resourceUpdate);
+            $this->assertInstanceOf(ResourceUpdate::class, $resourceUpdate);
+            $this->assertEquals($resource, $resourceUpdate->fetchResource());
         }
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetVersion(): void
+    public function testGetResourceUpdate(): void
     {
         // PlaceholderAPI by HelpChat
-        $version = $this->apiClient->getVersion(352711);
-        $this->assertNotNull($version);
-        $this->assertEquals("2.10.9 back to normal", $version->getTitle());
-        $this->assertEquals(352711, $version->getId());
-        $this->assertEquals(6245, $version->getResourceId());
+        $resourceUpdate = $this->apiClient->getResourceUpdate(352711);
+        $this->assertNotNull($resourceUpdate);
+        $this->assertEquals("2.10.9 back to normal", $resourceUpdate->getTitle());
+        $this->assertEquals(352711, $resourceUpdate->getId());
+        $this->assertEquals(6245, $resourceUpdate->getResourceId());
     }
 
     /**

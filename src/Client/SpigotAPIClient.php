@@ -4,11 +4,11 @@ namespace Aternos\SpigotApi\Client;
 
 use Aternos\SpigotApi\Api\DefaultApi;
 use Aternos\SpigotApi\ApiException;
-use Aternos\SpigotApi\Client\List\PaginatedAuthorProjectList;
-use Aternos\SpigotApi\Client\List\PaginatedCategoryProjectList;
-use Aternos\SpigotApi\Client\List\PaginatedProjectList;
+use Aternos\SpigotApi\Client\List\PaginatedAuthorResourceList;
+use Aternos\SpigotApi\Client\List\PaginatedCategoryResourceList;
+use Aternos\SpigotApi\Client\List\PaginatedResourceList;
+use Aternos\SpigotApi\Client\List\PaginatedResourceUpdateList;
 use Aternos\SpigotApi\Client\List\PaginatedResourceVersionList;
-use Aternos\SpigotApi\Client\List\PaginatedVersionList;
 use Aternos\SpigotApi\Configuration;
 use Composer\InstalledVersions;
 use GuzzleHttp\ClientInterface;
@@ -100,97 +100,97 @@ class SpigotAPIClient
     }
 
     /**
-     * List projects
+     * List resources
      *
      * @param int $page
-     * @param ProjectOrder|null $order Field to order the results by. When null, the API default (id) is used.
+     * @param ResourceOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
      * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
-     * @return PaginatedProjectList
+     * @return PaginatedResourceList
      * @throws ApiException
      */
-    public function listProjects(
+    public function listResources(
         int            $page = 1,
-        ?ProjectOrder  $order = null,
+        ?ResourceOrder $order = null,
         ?SortDirection $direction = null,
         ?int           $limit = null,
-    ): PaginatedProjectList
+    ): PaginatedResourceList
     {
         $resources = $this->api->listResources(null, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedProjectList($this, $page, $resources, $order, $direction, $limit);
+        return new PaginatedResourceList($this, $page, $resources, $order, $direction, $limit);
     }
 
     /**
-     * List projects for a given category
+     * List resources for a given category
      *
      * @param Category $category
      * @param int $page
-     * @param ProjectOrder|null $order Field to order the results by. When null, the API default (id) is used.
+     * @param ResourceOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
      * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
-     * @return PaginatedCategoryProjectList
+     * @return PaginatedCategoryResourceList
      * @throws ApiException
      */
-    public function listProjectsForCategory(
+    public function listResourcesForCategory(
         Category       $category,
         int            $page = 1,
-        ?ProjectOrder  $order = null,
+        ?ResourceOrder $order = null,
         ?SortDirection $direction = null,
         ?int           $limit = null,
-    ): PaginatedCategoryProjectList
+    ): PaginatedCategoryResourceList
     {
         $resources = $this->api->listResources($category->value, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedCategoryProjectList($this, $category, $page, $resources, $order, $direction, $limit);
+        return new PaginatedCategoryResourceList($this, $category, $page, $resources, $order, $direction, $limit);
     }
 
     /**
-     * Get a project by its ID
+     * Get a resource by its ID
      *
-     * @param int $id Project ID
-     * @return Project
+     * @param int $id Resource ID
+     * @return Resource
      * @throws ApiException
      */
-    public function getProject(int $id): Project
+    public function getResource(int $id): Resource
     {
-        return new Project($this, $this->api->getResource($id));
+        return new Resource($this, $this->api->getResource($id));
     }
 
     /**
-     * Get a version by ID
+     * Get a resource update by ID
      *
-     * @param int $id Version ID
-     * @return Version
+     * @param int $id Resource update ID
+     * @return ResourceUpdate
      * @throws ApiException
      */
-    public function getVersion(int $id): Version
+    public function getResourceUpdate(int $id): ResourceUpdate
     {
-        return new Version($this, $this->api->getResourceUpdate($id));
+        return new ResourceUpdate($this, $this->api->getResourceUpdate($id));
     }
 
     /**
-     * Get a list of versions from a project
+     * Get a list of resource updates from a resource
      *
-     * @param int $id The project ID
+     * @param int $id The resource ID
      * @param int $page
-     * @param VersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
+     * @param ResourceUpdateOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
      * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
-     * @return PaginatedVersionList
+     * @return PaginatedResourceUpdateList
      * @throws ApiException
      */
-    public function getProjectVersions(
-        int            $id,
-        int            $page = 1,
-        ?VersionOrder  $order = null,
-        ?SortDirection $direction = null,
-        ?int           $limit = null,
-    ): PaginatedVersionList
+    public function getResourceUpdates(
+        int                  $id,
+        int                  $page = 1,
+        ?ResourceUpdateOrder $order = null,
+        ?SortDirection       $direction = null,
+        ?int                 $limit = null,
+    ): PaginatedResourceUpdateList
     {
         $resources = $this->api->getResourceUpdates($id, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedVersionList($this, $id, $page, $resources, $order, $direction, $limit);
+        return new PaginatedResourceUpdateList($this, $id, $page, $resources, $order, $direction, $limit);
     }
 
     /**
@@ -206,9 +206,9 @@ class SpigotAPIClient
     }
 
     /**
-     * Get a list of resource versions from a project, including versions without an update
+     * Get a list of resource versions from a resource, including versions without an update
      *
-     * @param int $id The project ID
+     * @param int $id The resource ID
      * @param int $page
      * @param ResourceVersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
@@ -216,7 +216,7 @@ class SpigotAPIClient
      * @return PaginatedResourceVersionList
      * @throws ApiException
      */
-    public function getProjectResourceVersions(
+    public function getResourceVersions(
         int                   $id,
         int                   $page = 1,
         ?ResourceVersionOrder $order = null,
@@ -254,19 +254,19 @@ class SpigotAPIClient
     }
 
     /**
-     * Get a list of projects by an author
+     * Get a list of resources by an author
      *
      * @param int $id Author ID
      * @param int $page
      * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
-     * @return PaginatedAuthorProjectList
+     * @return PaginatedAuthorResourceList
      * @throws ApiException
      */
-    public function getAuthorProjects(int $id, int $page = 1, ?int $limit = null): PaginatedAuthorProjectList
+    public function getResourcesByAuthor(int $id, int $page = 1, ?int $limit = null): PaginatedAuthorResourceList
     {
         $resources = $this->api->getResourcesByAuthor($id, $page, $limit);
 
-        return new PaginatedAuthorProjectList($this, $id, $page, $resources, $limit);
+        return new PaginatedAuthorResourceList($this, $id, $page, $resources, $limit);
     }
 
 }

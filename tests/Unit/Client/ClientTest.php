@@ -4,10 +4,10 @@ namespace Aternos\SpigotApi\Tests\Unit\Client;
 
 use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\Category;
-use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\ResourceOrder;
+use Aternos\SpigotApi\Client\ResourceUpdateOrder;
 use Aternos\SpigotApi\Client\ResourceVersionOrder;
 use Aternos\SpigotApi\Client\SortDirection;
-use Aternos\SpigotApi\Client\VersionOrder;
 use Aternos\SpigotApi\Tests\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
@@ -21,87 +21,87 @@ class ClientTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testListProjects(): void
+    public function testListResources(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/listResources.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
 
-        $projectList = $this->apiClient->listProjects(1);
-        $this->assertValidPaginatedList($projectList);
+        $resourceList = $this->apiClient->listResources(1);
+        $this->assertValidPaginatedList($resourceList);
 
-        foreach ($projectList as $project) {
-            $this->assertValidProject($project);
+        foreach ($resourceList as $resource) {
+            $this->assertValidResource($resource);
         }
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetProjectsInCategory(): void
+    public function testListResourcesForCategory(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/listResourcesInSpigotCategory.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
 
-        $projectList = $this->apiClient->listProjectsForCategory(Category::SPIGOT, 1);
-        $this->assertValidPaginatedList($projectList);
+        $resourceList = $this->apiClient->listResourcesForCategory(Category::SPIGOT, 1);
+        $this->assertValidPaginatedList($resourceList);
 
-        foreach ($projectList as $project) {
-            $this->assertValidProject($project);
-            $this->assertEquals(Category::SPIGOT->value, $project->getCategory()->getId());
+        foreach ($resourceList as $resource) {
+            $this->assertValidResource($resource);
+            $this->assertEquals(Category::SPIGOT->value, $resource->getCategory()->getId());
         }
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetProject(): void
+    public function testGetResource(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResource.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
 
-        $project = $this->apiClient->getProject(2);
-        $this->assertNotNull($project);
-        $this->assertValidProject($project);
-        $this->assertEquals("spark", $project->getTitle());
+        $resource = $this->apiClient->getResource(2);
+        $this->assertNotNull($resource);
+        $this->assertValidResource($resource);
+        $this->assertEquals("spark", $resource->getTitle());
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetVersion(): void
+    public function testGetResourceUpdate(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceUpdate.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
 
-        $version = $this->apiClient->getVersion(352711);
-        $this->assertNotNull($version);
-        $this->assertValidVersion($version);
-        $this->assertEquals("spark", $version->getTitle());
-        $this->assertEquals(227294, $version->getId());
-        $this->assertEquals(57242, $version->getResourceId());
+        $resourceUpdate = $this->apiClient->getResourceUpdate(352711);
+        $this->assertNotNull($resourceUpdate);
+        $this->assertValidResourceUpdate($resourceUpdate);
+        $this->assertEquals("spark", $resourceUpdate->getTitle());
+        $this->assertEquals(227294, $resourceUpdate->getId());
+        $this->assertEquals(57242, $resourceUpdate->getResourceId());
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetProjectVersions(): void
+    public function testGetResourceUpdates(): void
     {
-        $versions = $this->apiClient->getProjectVersions(2);
-        $this->assertNotNull($versions);
-        $this->assertNotEmpty($versions);
-        $this->assertValidPaginatedList($versions);
+        $resourceUpdates = $this->apiClient->getResourceUpdates(2);
+        $this->assertNotNull($resourceUpdates);
+        $this->assertNotEmpty($resourceUpdates);
+        $this->assertValidPaginatedList($resourceUpdates);
 
-        foreach ($versions as $version) {
-            $this->assertValidVersion($version);
-            $this->assertEquals(2, $version->getProjectId());
+        foreach ($resourceUpdates as $resourceUpdate) {
+            $this->assertValidResourceUpdate($resourceUpdate);
+            $this->assertEquals(2, $resourceUpdate->getResourceId());
         }
     }
 
@@ -139,28 +139,28 @@ class ClientTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testGetAuthorProjects(): void
+    public function testGetResourcesByAuthor(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourcesByAuthor.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
 
-        $projectList = $this->apiClient->getAuthorProjects(100356);
-        $this->assertNotNull($projectList);
-        $this->assertNotEmpty($projectList);
-        $this->assertValidPaginatedList($projectList);
+        $resourceList = $this->apiClient->getResourcesByAuthor(100356);
+        $this->assertNotNull($resourceList);
+        $this->assertNotEmpty($resourceList);
+        $this->assertValidPaginatedList($resourceList);
 
-        foreach ($projectList as $project) {
-            $this->assertValidProject($project);
-            $this->assertEquals(100356, $project->getAuthor()->getId());
+        foreach ($resourceList as $resource) {
+            $this->assertValidResource($resource);
+            $this->assertEquals(100356, $resource->getAuthor()->getId());
         }
     }
 
     /**
      * @throws ApiException
      */
-    public function testListProjectsWithoutOrderDoesNotSendOrderParameters(): void
+    public function testListResourcesWithoutOrderDoesNotSendOrderParameters(): void
     {
         $history = [];
         $handler = new MockHandler([
@@ -170,7 +170,7 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $this->apiClient->listProjects();
+        $this->apiClient->listResources();
 
         $request = $history[0]['request'];
         $queryParameters = Query::parse($request->getUri()->getQuery());
@@ -181,7 +181,7 @@ class ClientTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testListProjectsWithOrder(): void
+    public function testListResourcesWithOrder(): void
     {
         $history = [];
         $handler = new MockHandler([
@@ -191,8 +191,8 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $projectList = $this->apiClient->listProjects(2, ProjectOrder::DOWNLOAD_COUNT, SortDirection::DESC);
-        $this->assertValidPaginatedList($projectList);
+        $resourceList = $this->apiClient->listResources(2, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+        $this->assertValidPaginatedList($resourceList);
 
         $request = $history[0]['request'];
         $queryParameters = Query::parse($request->getUri()->getQuery());
@@ -204,7 +204,7 @@ class ClientTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testListProjectsForCategoryWithOrder(): void
+    public function testListResourcesForCategoryWithOrder(): void
     {
         $history = [];
         $handler = new MockHandler([
@@ -214,8 +214,8 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $projectList = $this->apiClient->listProjectsForCategory(Category::SPIGOT, 1, ProjectOrder::LAST_UPDATE, SortDirection::ASC);
-        $this->assertValidPaginatedList($projectList);
+        $resourceList = $this->apiClient->listResourcesForCategory(Category::SPIGOT, 1, ResourceOrder::LAST_UPDATE, SortDirection::ASC);
+        $this->assertValidPaginatedList($resourceList);
 
         $request = $history[0]['request'];
         $queryParameters = Query::parse($request->getUri()->getQuery());
@@ -227,7 +227,7 @@ class ClientTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testGetProjectVersionsWithOrder(): void
+    public function testGetResourceUpdatesWithOrder(): void
     {
         $history = [];
         $handler = new MockHandler([
@@ -237,8 +237,8 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $versions = $this->apiClient->getProjectVersions(2, 1, VersionOrder::POST_DATE, SortDirection::DESC);
-        $this->assertValidPaginatedList($versions);
+        $resourceUpdates = $this->apiClient->getResourceUpdates(2, 1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+        $this->assertValidPaginatedList($resourceUpdates);
 
         $request = $history[0]['request'];
         $queryParameters = Query::parse($request->getUri()->getQuery());
@@ -259,7 +259,7 @@ class ClientTest extends TestCase
 
         $resourceVersion = $this->apiClient->getResourceVersion(348709);
         $this->assertSame(348709, $resourceVersion->getId());
-        $this->assertSame(6245, $resourceVersion->getProjectId());
+        $this->assertSame(6245, $resourceVersion->getResourceId());
         $this->assertSame(352711, $resourceVersion->getUpdateId());
         $this->assertSame("2.10.9", $resourceVersion->getVersion());
         $this->assertSame(282429, $resourceVersion->getDownloadCount());
@@ -270,28 +270,28 @@ class ClientTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testGetProjectResourceVersions(): void
+    public function testGetResourceVersions(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceVersions.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
 
-        $resourceVersions = $this->apiClient->getProjectResourceVersions(57242);
+        $resourceVersions = $this->apiClient->getResourceVersions(57242);
         $this->assertValidPaginatedList($resourceVersions);
         $this->assertCount(2, $resourceVersions);
         $this->assertTrue($resourceVersions[0]->hasUpdate());
         $this->assertNull($resourceVersions[1]->getUpdateId());
 
         foreach ($resourceVersions as $resourceVersion) {
-            $this->assertSame(57242, $resourceVersion->getProjectId());
+            $this->assertSame(57242, $resourceVersion->getResourceId());
         }
     }
 
     /**
      * @throws ApiException
      */
-    public function testGetProjectResourceVersionsWithOrder(): void
+    public function testGetResourceVersionsWithOrder(): void
     {
         $history = [];
         $handler = new MockHandler([
@@ -301,7 +301,7 @@ class ClientTest extends TestCase
         $handlerStack->push(Middleware::history($history));
         $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
 
-        $this->apiClient->getProjectResourceVersions(57242, 2, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+        $this->apiClient->getResourceVersions(57242, 2, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
 
         $request = $history[0]['request'];
         $queryParameters = Query::parse($request->getUri()->getQuery());

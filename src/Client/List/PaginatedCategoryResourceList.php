@@ -3,21 +3,21 @@
 namespace Aternos\SpigotApi\Client\List;
 
 use Aternos\SpigotApi\Client\Category;
-use Aternos\SpigotApi\Client\Project;
-use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\Resource;
+use Aternos\SpigotApi\Client\ResourceOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 use Aternos\SpigotApi\Client\SpigotAPIClient;
-use Aternos\SpigotApi\Model\Resource;
+use Aternos\SpigotApi\Model\Resource as ResourceModel;
 
 /**
- * @extends PaginatedList<Project>
+ * @extends PaginatedList<Resource>
  */
-class PaginatedCategoryProjectList extends PaginatedList
+class PaginatedCategoryResourceList extends PaginatedList
 {
 
     protected SpigotAPIClient $client;
     protected Category $category;
-    protected ?ProjectOrder $order;
+    protected ?ResourceOrder $order;
     protected ?SortDirection $direction;
     protected ?int $limit;
 
@@ -25,8 +25,8 @@ class PaginatedCategoryProjectList extends PaginatedList
      * @param SpigotAPIClient $client
      * @param Category $category
      * @param int $page
-     * @param Resource[] $resources
-     * @param ProjectOrder|null $order
+     * @param ResourceModel[] $resources
+     * @param ResourceOrder|null $order
      * @param SortDirection|null $direction
      * @param int|null $limit
      */
@@ -35,7 +35,7 @@ class PaginatedCategoryProjectList extends PaginatedList
         Category        $category,
         int             $page,
         array           $resources,
-        ?ProjectOrder   $order = null,
+        ?ResourceOrder  $order = null,
         ?SortDirection  $direction = null,
         ?int            $limit = null,
     )
@@ -47,13 +47,13 @@ class PaginatedCategoryProjectList extends PaginatedList
         $this->limit = $limit;
 
         $hits = count($resources);
-        $projects = array_map(fn(Resource $resource) => new Project($this->client, $resource), $resources);
+        $wrappedResources = array_map(fn(ResourceModel $resource) => new Resource($this->client, $resource), $resources);
 
-        parent::__construct($page, $hits, $projects);
+        parent::__construct($page, $hits, $wrappedResources);
     }
 
     public function getPage(int $page): static
     {
-        return $this->client->listProjectsForCategory($this->category, $page, $this->order, $this->direction, $this->limit);
+        return $this->client->listResourcesForCategory($this->category, $page, $this->order, $this->direction, $this->limit);
     }
 }

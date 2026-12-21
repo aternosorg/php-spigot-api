@@ -50,7 +50,7 @@ class SpigotAPIClientTest extends TestCase
         $history = [];
         $client = new SpigotAPIClient(null, $this->createHttpClient($history));
 
-        $client->getProject(2);
+        $client->getResource(2);
 
         $this->assertEquals(SpigotAPIClient::getDefaultUserAgent(), $history[0]['request']->getHeaderLine("User-Agent"));
     }
@@ -64,7 +64,7 @@ class SpigotAPIClientTest extends TestCase
         $client = new SpigotAPIClient(null, $this->createHttpClient($history));
 
         $this->assertSame($client, $client->setUserAgent("test-agent/1.0"));
-        $client->getProject(2);
+        $client->getResource(2);
 
         $this->assertEquals("test-agent/1.0", $history[0]['request']->getHeaderLine("User-Agent"));
     }

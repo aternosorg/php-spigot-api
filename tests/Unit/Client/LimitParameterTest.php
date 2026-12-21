@@ -53,11 +53,11 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testListProjectsWithoutLimitDoesNotSendLimit(): void
+    public function testListResourcesWithoutLimitDoesNotSendLimit(): void
     {
         $this->respondWith("listResources");
 
-        $this->apiClient->listProjects();
+        $this->apiClient->listResources();
 
         $this->assertArrayNotHasKey("limit", $this->getQueryParameters());
     }
@@ -65,11 +65,11 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testListProjectsSendsLimitAndKeepsItForTheNextPage(): void
+    public function testListResourcesSendsLimitAndKeepsItForTheNextPage(): void
     {
         $this->respondWith("listResources", 2);
 
-        $this->apiClient->listProjects(1, limit: 5)->getNextPage();
+        $this->apiClient->listResources(1, limit: 5)->getNextPage();
 
         $this->assertEquals("5", $this->getQueryParameters(0)["limit"]);
         $this->assertEquals("2", $this->getQueryParameters(1)["page"]);
@@ -79,11 +79,11 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testListProjectsForCategorySendsLimitAndKeepsItForTheNextPage(): void
+    public function testListResourcesForCategorySendsLimitAndKeepsItForTheNextPage(): void
     {
         $this->respondWith("listResourcesInSpigotCategory", 2);
 
-        $this->apiClient->listProjectsForCategory(Category::SPIGOT, 1, limit: 20)->getNextPage();
+        $this->apiClient->listResourcesForCategory(Category::SPIGOT, 1, limit: 20)->getNextPage();
 
         $this->assertEquals("20", $this->getQueryParameters(0)["limit"]);
         $this->assertEquals("20", $this->getQueryParameters(1)["limit"]);
@@ -92,11 +92,11 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testGetProjectVersionsSendsLimitAndKeepsItForTheNextPage(): void
+    public function testGetResourceUpdatesSendsLimitAndKeepsItForTheNextPage(): void
     {
         $this->respondWith("getResourceUpdates", 2);
 
-        $this->apiClient->getProjectVersions(2, 1, limit: 3)->getNextPage();
+        $this->apiClient->getResourceUpdates(2, 1, limit: 3)->getNextPage();
 
         $this->assertEquals("3", $this->getQueryParameters(0)["limit"]);
         $this->assertEquals("3", $this->getQueryParameters(1)["limit"]);
@@ -105,11 +105,11 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testGetAuthorProjectsSendsLimitAndKeepsItForTheNextPage(): void
+    public function testGetResourcesByAuthorSendsLimitAndKeepsItForTheNextPage(): void
     {
         $this->respondWith("getResourcesByAuthor", 2);
 
-        $this->apiClient->getAuthorProjects(100356, 1, 15)->getNextPage();
+        $this->apiClient->getResourcesByAuthor(100356, 1, 15)->getNextPage();
 
         $this->assertEquals("15", $this->getQueryParameters(0)["limit"]);
         $this->assertEquals("15", $this->getQueryParameters(1)["limit"]);
@@ -118,11 +118,11 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testGetProjectResourceVersionsSendsLimitAndKeepsItForTheNextPage(): void
+    public function testGetResourceVersionsSendsLimitAndKeepsItForTheNextPage(): void
     {
         $this->respondWith("getResourceVersions", 2);
 
-        $this->apiClient->getProjectResourceVersions(57242, 1, limit: 12)->getNextPage();
+        $this->apiClient->getResourceVersions(57242, 1, limit: 12)->getNextPage();
 
         $this->assertEquals("12", $this->getQueryParameters(0)["limit"]);
         $this->assertEquals("12", $this->getQueryParameters(1)["limit"]);
@@ -131,13 +131,13 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testProjectFetchResourceVersionsSendsLimit(): void
+    public function testResourceFetchResourceVersionsSendsLimit(): void
     {
         $this->respondWith("getResource");
-        $project = $this->apiClient->getProject(2);
+        $resource = $this->apiClient->getResource(2);
         $this->respondWith("getResourceVersions");
 
-        $project->fetchResourceVersions(limit: 8);
+        $resource->fetchResourceVersions(limit: 8);
 
         $this->assertEquals("8", $this->getQueryParameters()["limit"]);
     }
@@ -145,13 +145,13 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testProjectFetchVersionsSendsLimit(): void
+    public function testResourceFetchResourceUpdatesSendsLimit(): void
     {
         $this->respondWith("getResource");
-        $project = $this->apiClient->getProject(2);
+        $resource = $this->apiClient->getResource(2);
         $this->respondWith("getResourceUpdates");
 
-        $project->fetchVersions(limit: 7);
+        $resource->fetchResourceUpdates(limit: 7);
 
         $this->assertEquals("7", $this->getQueryParameters()["limit"]);
     }
@@ -159,12 +159,12 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testAuthorFetchProjectsSendsPageAndLimit(): void
+    public function testAuthorFetchResourcesSendsPageAndLimit(): void
     {
         $this->respondWith("getResourcesByAuthor");
         $author = new Author($this->apiClient, new AuthorModel(["id" => 100356, "username" => "Luck"]));
 
-        $author->fetchProjects(2, 4);
+        $author->fetchResources(2, 4);
 
         $this->assertEquals("2", $this->getQueryParameters()["page"]);
         $this->assertEquals("4", $this->getQueryParameters()["limit"]);

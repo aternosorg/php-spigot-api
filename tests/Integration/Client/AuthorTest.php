@@ -23,15 +23,15 @@ class AuthorTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testFetchProjects(): void
+    public function testFetchResources(): void
     {
-        $projects = $this->author->fetchProjects();
-        $this->assertNotNull($projects);
-        $this->assertNotEmpty($projects);
+        $resources = $this->author->fetchResources();
+        $this->assertNotNull($resources);
+        $this->assertNotEmpty($resources);
 
-        foreach ($projects as $project) {
-            $this->assertValidProject($project);
-            $this->assertEquals($this->author->getId(), $project->getAuthor()->getId());
+        foreach ($resources as $resource) {
+            $this->assertValidResource($resource);
+            $this->assertEquals($this->author->getId(), $resource->getAuthor()->getId());
         }
     }
 

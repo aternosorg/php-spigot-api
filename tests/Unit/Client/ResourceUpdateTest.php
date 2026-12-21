@@ -3,19 +3,19 @@
 namespace Aternos\SpigotApi\Tests\Unit\Client;
 
 use Aternos\SpigotApi\ApiException;
-use Aternos\SpigotApi\Client\Version;
-use Aternos\SpigotApi\Model\ResourceUpdate;
+use Aternos\SpigotApi\Client\ResourceUpdate;
+use Aternos\SpigotApi\Model\ResourceUpdate as ResourceUpdateModel;
 use Aternos\SpigotApi\Tests\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 
-class VersionTest extends TestCase
+class ResourceUpdateTest extends TestCase
 {
-    protected function getResourceUpdateModel(): ResourceUpdate
+    protected function getResourceUpdateModel(): ResourceUpdateModel
     {
-        return new ResourceUpdate([
+        return new ResourceUpdateModel([
             'id' => 227294,
             'resource_id' => 57242,
             'resource_version' => '1.0.0',
@@ -45,33 +45,33 @@ spark\'s profiler can be used to diagnose performance issues: "lag", low tick ra
 
     public function testExtendsModel(): void
     {
-        $version = new Version($this->apiClient, $this->getResourceUpdateModel());
+        $resourceUpdate = new ResourceUpdate($this->apiClient, $this->getResourceUpdateModel());
 
-        $this->assertInstanceOf(ResourceUpdate::class, $version);
-        $this->assertSame($this->getResourceUpdateModel()->getTitle(), $version->getTitle());
-        $this->assertSame($this->getResourceUpdateModel()->getId(), $version->getId());
+        $this->assertInstanceOf(ResourceUpdateModel::class, $resourceUpdate);
+        $this->assertSame($this->getResourceUpdateModel()->getTitle(), $resourceUpdate->getTitle());
+        $this->assertSame($this->getResourceUpdateModel()->getId(), $resourceUpdate->getId());
     }
 
-    public function testGetProjectId(): void
+    public function testGetResourceId(): void
     {
-        $version = new Version($this->apiClient, $this->getResourceUpdateModel());
-        $this->assertEquals(57242, $version->getProjectId());
+        $resourceUpdate = new ResourceUpdate($this->apiClient, $this->getResourceUpdateModel());
+        $this->assertEquals(57242, $resourceUpdate->getResourceId());
     }
 
     /**
      * @throws ApiException
      */
-    public function testFetchProject(): void
+    public function testFetchResource(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResource.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
-        $version = new Version($this->apiClient, $this->getResourceUpdateModel());
+        $resourceUpdate = new ResourceUpdate($this->apiClient, $this->getResourceUpdateModel());
 
-        $project = $version->fetchProject();
-        $this->assertNotNull($project);
-        $this->assertEquals(57242, $project->getId());
-        $this->assertEquals("spark", $project->getTitle());
+        $resource = $resourceUpdate->fetchResource();
+        $this->assertNotNull($resource);
+        $this->assertEquals(57242, $resource->getId());
+        $this->assertEquals("spark", $resource->getTitle());
     }
 }
