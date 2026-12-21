@@ -385,10 +385,14 @@ The wrappers now use the names of the API actions, so that resource updates and 
 | `getVersion()` | `getResourceUpdate()` |
 | `getProjectVersions()` | `getResourceUpdates()` |
 | `getAuthorProjects()` | `getResourcesByAuthor()` |
+| `getProjectResourceVersions()` | `getResourceVersions()` |
 | `Project::fetchVersions()` | `Resource::fetchResourceUpdates()` |
 | `Author::fetchProjects()` | `Author::fetchResources()` |
 | `Version::fetchProject()` | `ResourceUpdate::fetchResource()` |
 | `Version::getProjectId()` | `ResourceUpdate::getResourceId()` |
+| `ResourceVersion::fetchProject()` | `ResourceVersion::fetchResource()` |
+| `ResourceVersion::fetchUpdate()` | `ResourceVersion::fetchResourceUpdate()` |
+| `ResourceVersion::getProjectId()` | `ResourceVersion::getResourceId()` |
 
 All methods that return a paginated list now take their parameters in the order `page`, `limit`, `order`, `direction`, so that page and limit as well as order and direction stay together.
 In 3.x, `limit` was the last parameter.
