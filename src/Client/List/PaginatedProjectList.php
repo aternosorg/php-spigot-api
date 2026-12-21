@@ -17,6 +17,7 @@ class PaginatedProjectList extends PaginatedList
     protected SpigotAPIClient $client;
     protected ?ProjectOrder $order;
     protected ?SortDirection $direction;
+    protected ?int $limit;
 
     /**
      * @param SpigotAPIClient $client
@@ -24,6 +25,7 @@ class PaginatedProjectList extends PaginatedList
      * @param Resource[] $resources
      * @param ProjectOrder|null $order
      * @param SortDirection|null $direction
+     * @param int|null $limit
      */
     public function __construct(
         SpigotAPIClient $client,
@@ -31,11 +33,13 @@ class PaginatedProjectList extends PaginatedList
         array           $resources,
         ?ProjectOrder   $order = null,
         ?SortDirection  $direction = null,
+        ?int            $limit = null,
     )
     {
         $this->client = $client;
         $this->order = $order;
         $this->direction = $direction;
+        $this->limit = $limit;
 
         $hits = count($resources);
         $projects = array_map(fn(Resource $resource) => new Project($this->client, $resource), $resources);
@@ -45,6 +49,6 @@ class PaginatedProjectList extends PaginatedList
 
     public function getPage(int $page): static
     {
-        return $this->client->listProjects($page, $this->order, $this->direction);
+        return $this->client->listProjects($page, $this->order, $this->direction, $this->limit);
     }
 }

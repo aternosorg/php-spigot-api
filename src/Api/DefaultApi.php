@@ -87,6 +87,12 @@ class DefaultApi
         'getResourceUpdates' => [
             'application/json',
         ],
+        'getResourceVersion' => [
+            'application/json',
+        ],
+        'getResourceVersions' => [
+            'application/json',
+        ],
         'getResourcesByAuthor' => [
             'application/json',
         ],
@@ -1199,6 +1205,7 @@ class DefaultApi
      *
      * @param  int $id The resource ID (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceUpdates'] to see the possible values for this operation
@@ -1210,12 +1217,13 @@ class DefaultApi
     public function getResourceUpdates(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['getResourceUpdates'][0]
     ): array
     {
-        list($response) = $this->getResourceUpdatesWithHttpInfo($id, $page, $order, $direction, $contentType);
+        list($response) = $this->getResourceUpdatesWithHttpInfo($id, $page, $limit, $order, $direction, $contentType);
         return $response;
     }
 
@@ -1226,6 +1234,7 @@ class DefaultApi
      *
      * @param  int $id The resource ID (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceUpdates'] to see the possible values for this operation
@@ -1237,12 +1246,13 @@ class DefaultApi
     public function getResourceUpdatesWithHttpInfo(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['getResourceUpdates'][0]
     ): array
     {
-        $request = $this->getResourceUpdatesRequest($id, $page, $order, $direction, $contentType);
+        $request = $this->getResourceUpdatesRequest($id, $page, $limit, $order, $direction, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1317,6 +1327,7 @@ class DefaultApi
      *
      * @param  int $id The resource ID (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceUpdates'] to see the possible values for this operation
@@ -1327,12 +1338,13 @@ class DefaultApi
     public function getResourceUpdatesAsync(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['getResourceUpdates'][0]
     ): PromiseInterface
     {
-        return $this->getResourceUpdatesAsyncWithHttpInfo($id, $page, $order, $direction, $contentType)
+        return $this->getResourceUpdatesAsyncWithHttpInfo($id, $page, $limit, $order, $direction, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1347,6 +1359,7 @@ class DefaultApi
      *
      * @param  int $id The resource ID (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceUpdates'] to see the possible values for this operation
@@ -1357,13 +1370,14 @@ class DefaultApi
     public function getResourceUpdatesAsyncWithHttpInfo(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['getResourceUpdates'][0]
     ): PromiseInterface
     {
         $returnType = '\Aternos\SpigotApi\Model\ResourceUpdate[]';
-        $request = $this->getResourceUpdatesRequest($id, $page, $order, $direction, $contentType);
+        $request = $this->getResourceUpdatesRequest($id, $page, $limit, $order, $direction, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1414,6 +1428,7 @@ class DefaultApi
      *
      * @param  int $id The resource ID (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceUpdates'] to see the possible values for this operation
@@ -1424,6 +1439,7 @@ class DefaultApi
     public function getResourceUpdatesRequest(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['getResourceUpdates'][0]
@@ -1434,6 +1450,12 @@ class DefaultApi
             throw new InvalidArgumentException(
                 'Missing the required parameter $id when calling getResourceUpdates'
             );
+        }
+        if ($limit !== null && $limit > 20) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getResourceUpdates, must be smaller than or equal to 20.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getResourceUpdates, must be bigger than or equal to 1.');
         }
 
         $resourcePath = '/index.php?action=getResourceUpdates';
@@ -1456,6 +1478,626 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $page,
             'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $order,
+            'order', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $direction,
+            'direction', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getResourceVersion
+     *
+     * Obtain a specific version of a resource
+     *
+     * @param  int $id The resource version ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersion'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Aternos\SpigotApi\Model\ResourceVersion
+     */
+    public function getResourceVersion(
+        int $id,
+        string $contentType = self::contentTypes['getResourceVersion'][0]
+    ): \Aternos\SpigotApi\Model\ResourceVersion
+    {
+        list($response) = $this->getResourceVersionWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getResourceVersionWithHttpInfo
+     *
+     * Obtain a specific version of a resource
+     *
+     * @param  int $id The resource version ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersion'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Aternos\SpigotApi\Model\ResourceVersion, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function getResourceVersionWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['getResourceVersion'][0]
+    ): array
+    {
+        $request = $this->getResourceVersionRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Aternos\SpigotApi\Model\ResourceVersion',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Aternos\SpigotApi\Model\ResourceVersion',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aternos\SpigotApi\Model\ResourceVersion',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getResourceVersionAsync
+     *
+     * Obtain a specific version of a resource
+     *
+     * @param  int $id The resource version ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersion'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getResourceVersionAsync(
+        int $id,
+        string $contentType = self::contentTypes['getResourceVersion'][0]
+    ): PromiseInterface
+    {
+        return $this->getResourceVersionAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getResourceVersionAsyncWithHttpInfo
+     *
+     * Obtain a specific version of a resource
+     *
+     * @param  int $id The resource version ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersion'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getResourceVersionAsyncWithHttpInfo(
+        int $id,
+        string $contentType = self::contentTypes['getResourceVersion'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Aternos\SpigotApi\Model\ResourceVersion';
+        $request = $this->getResourceVersionRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getResourceVersion'
+     *
+     * @param  int $id The resource version ID (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersion'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getResourceVersionRequest(
+        int $id,
+        string $contentType = self::contentTypes['getResourceVersion'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getResourceVersion'
+            );
+        }
+
+        $resourcePath = '/index.php?action=getResourceVersion';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $id,
+            'id', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            $this->config
+        ) ?? []);
+
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', ],
+            $contentType,
+            $multipart
+        );
+
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "&{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getResourceVersions
+     *
+     * Obtain all the versions of a resource, including versions without an update
+     *
+     * @param  int $id The resource ID (required)
+     * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
+     * @param  string|null $order Field to order the results by (optional)
+     * @param  string|null $direction Direction to order the results by (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersions'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \Aternos\SpigotApi\Model\ResourceVersion[]
+     */
+    public function getResourceVersions(
+        int $id,
+        ?int $page = null,
+        ?int $limit = 10,
+        ?string $order = null,
+        ?string $direction = null,
+        string $contentType = self::contentTypes['getResourceVersions'][0]
+    ): array
+    {
+        list($response) = $this->getResourceVersionsWithHttpInfo($id, $page, $limit, $order, $direction, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getResourceVersionsWithHttpInfo
+     *
+     * Obtain all the versions of a resource, including versions without an update
+     *
+     * @param  int $id The resource ID (required)
+     * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
+     * @param  string|null $order Field to order the results by (optional)
+     * @param  string|null $direction Direction to order the results by (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersions'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \Aternos\SpigotApi\Model\ResourceVersion[], 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function getResourceVersionsWithHttpInfo(
+        int $id,
+        ?int $page = null,
+        ?int $limit = 10,
+        ?string $order = null,
+        ?string $direction = null,
+        string $contentType = self::contentTypes['getResourceVersions'][0]
+    ): array
+    {
+        $request = $this->getResourceVersionsRequest($id, $page, $limit, $order, $direction, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\Aternos\SpigotApi\Model\ResourceVersion[]',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\Aternos\SpigotApi\Model\ResourceVersion[]',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\Aternos\SpigotApi\Model\ResourceVersion[]',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getResourceVersionsAsync
+     *
+     * Obtain all the versions of a resource, including versions without an update
+     *
+     * @param  int $id The resource ID (required)
+     * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
+     * @param  string|null $order Field to order the results by (optional)
+     * @param  string|null $direction Direction to order the results by (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersions'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getResourceVersionsAsync(
+        int $id,
+        ?int $page = null,
+        ?int $limit = 10,
+        ?string $order = null,
+        ?string $direction = null,
+        string $contentType = self::contentTypes['getResourceVersions'][0]
+    ): PromiseInterface
+    {
+        return $this->getResourceVersionsAsyncWithHttpInfo($id, $page, $limit, $order, $direction, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getResourceVersionsAsyncWithHttpInfo
+     *
+     * Obtain all the versions of a resource, including versions without an update
+     *
+     * @param  int $id The resource ID (required)
+     * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
+     * @param  string|null $order Field to order the results by (optional)
+     * @param  string|null $direction Direction to order the results by (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersions'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getResourceVersionsAsyncWithHttpInfo(
+        int $id,
+        ?int $page = null,
+        ?int $limit = 10,
+        ?string $order = null,
+        ?string $direction = null,
+        string $contentType = self::contentTypes['getResourceVersions'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\Aternos\SpigotApi\Model\ResourceVersion[]';
+        $request = $this->getResourceVersionsRequest($id, $page, $limit, $order, $direction, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getResourceVersions'
+     *
+     * @param  int $id The resource ID (required)
+     * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
+     * @param  string|null $order Field to order the results by (optional)
+     * @param  string|null $direction Direction to order the results by (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourceVersions'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getResourceVersionsRequest(
+        int $id,
+        ?int $page = null,
+        ?int $limit = 10,
+        ?string $order = null,
+        ?string $direction = null,
+        string $contentType = self::contentTypes['getResourceVersions'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getResourceVersions'
+            );
+        }
+        if ($limit !== null && $limit > 20) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getResourceVersions, must be smaller than or equal to 20.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getResourceVersions, must be bigger than or equal to 1.');
+        }
+
+        $resourcePath = '/index.php?action=getResourceVersions';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $id,
+            'id', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $page,
+            'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
             'integer', // openApiType
             'form', // style
             true, // explode
@@ -1521,6 +2163,7 @@ class DefaultApi
      *
      * @param  int $id The author/user id (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourcesByAuthor'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1530,10 +2173,11 @@ class DefaultApi
     public function getResourcesByAuthor(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         string $contentType = self::contentTypes['getResourcesByAuthor'][0]
     ): array
     {
-        list($response) = $this->getResourcesByAuthorWithHttpInfo($id, $page, $contentType);
+        list($response) = $this->getResourcesByAuthorWithHttpInfo($id, $page, $limit, $contentType);
         return $response;
     }
 
@@ -1544,6 +2188,7 @@ class DefaultApi
      *
      * @param  int $id The author/user id (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourcesByAuthor'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
@@ -1553,10 +2198,11 @@ class DefaultApi
     public function getResourcesByAuthorWithHttpInfo(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         string $contentType = self::contentTypes['getResourcesByAuthor'][0]
     ): array
     {
-        $request = $this->getResourcesByAuthorRequest($id, $page, $contentType);
+        $request = $this->getResourcesByAuthorRequest($id, $page, $limit, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1631,6 +2277,7 @@ class DefaultApi
      *
      * @param  int $id The author/user id (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourcesByAuthor'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1639,10 +2286,11 @@ class DefaultApi
     public function getResourcesByAuthorAsync(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         string $contentType = self::contentTypes['getResourcesByAuthor'][0]
     ): PromiseInterface
     {
-        return $this->getResourcesByAuthorAsyncWithHttpInfo($id, $page, $contentType)
+        return $this->getResourcesByAuthorAsyncWithHttpInfo($id, $page, $limit, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1657,6 +2305,7 @@ class DefaultApi
      *
      * @param  int $id The author/user id (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourcesByAuthor'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1665,11 +2314,12 @@ class DefaultApi
     public function getResourcesByAuthorAsyncWithHttpInfo(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         string $contentType = self::contentTypes['getResourcesByAuthor'][0]
     ): PromiseInterface
     {
         $returnType = '\Aternos\SpigotApi\Model\Resource[]';
-        $request = $this->getResourcesByAuthorRequest($id, $page, $contentType);
+        $request = $this->getResourcesByAuthorRequest($id, $page, $limit, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1720,6 +2370,7 @@ class DefaultApi
      *
      * @param  int $id The author/user id (required)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getResourcesByAuthor'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1728,6 +2379,7 @@ class DefaultApi
     public function getResourcesByAuthorRequest(
         int $id,
         ?int $page = null,
+        ?int $limit = 10,
         string $contentType = self::contentTypes['getResourcesByAuthor'][0]
     ): Request
     {
@@ -1736,6 +2388,12 @@ class DefaultApi
             throw new InvalidArgumentException(
                 'Missing the required parameter $id when calling getResourcesByAuthor'
             );
+        }
+        if ($limit !== null && $limit > 20) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getResourcesByAuthor, must be smaller than or equal to 20.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.getResourcesByAuthor, must be bigger than or equal to 1.');
         }
 
         $resourcePath = '/index.php?action=getResourcesByAuthor';
@@ -1758,6 +2416,16 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $page,
             'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
             'integer', // openApiType
             'form', // style
             true, // explode
@@ -2039,6 +2707,7 @@ class DefaultApi
      *
      * @param  int|null $category The category ID from which to draw resources (optional)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listResources'] to see the possible values for this operation
@@ -2050,12 +2719,13 @@ class DefaultApi
     public function listResources(
         ?int $category = null,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['listResources'][0]
     ): array
     {
-        list($response) = $this->listResourcesWithHttpInfo($category, $page, $order, $direction, $contentType);
+        list($response) = $this->listResourcesWithHttpInfo($category, $page, $limit, $order, $direction, $contentType);
         return $response;
     }
 
@@ -2066,6 +2736,7 @@ class DefaultApi
      *
      * @param  int|null $category The category ID from which to draw resources (optional)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listResources'] to see the possible values for this operation
@@ -2077,12 +2748,13 @@ class DefaultApi
     public function listResourcesWithHttpInfo(
         ?int $category = null,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['listResources'][0]
     ): array
     {
-        $request = $this->listResourcesRequest($category, $page, $order, $direction, $contentType);
+        $request = $this->listResourcesRequest($category, $page, $limit, $order, $direction, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2157,6 +2829,7 @@ class DefaultApi
      *
      * @param  int|null $category The category ID from which to draw resources (optional)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listResources'] to see the possible values for this operation
@@ -2167,12 +2840,13 @@ class DefaultApi
     public function listResourcesAsync(
         ?int $category = null,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['listResources'][0]
     ): PromiseInterface
     {
-        return $this->listResourcesAsyncWithHttpInfo($category, $page, $order, $direction, $contentType)
+        return $this->listResourcesAsyncWithHttpInfo($category, $page, $limit, $order, $direction, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2187,6 +2861,7 @@ class DefaultApi
      *
      * @param  int|null $category The category ID from which to draw resources (optional)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listResources'] to see the possible values for this operation
@@ -2197,13 +2872,14 @@ class DefaultApi
     public function listResourcesAsyncWithHttpInfo(
         ?int $category = null,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['listResources'][0]
     ): PromiseInterface
     {
         $returnType = '\Aternos\SpigotApi\Model\Resource[]';
-        $request = $this->listResourcesRequest($category, $page, $order, $direction, $contentType);
+        $request = $this->listResourcesRequest($category, $page, $limit, $order, $direction, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2254,6 +2930,7 @@ class DefaultApi
      *
      * @param  int|null $category The category ID from which to draw resources (optional)
      * @param  int|null $page The page of results to get (optional)
+     * @param  int|null $limit The number of results per page. Higher values than the maximum are treated as the maximum. (optional, default to 10)
      * @param  string|null $order Field to order the results by (optional)
      * @param  string|null $direction Direction to order the results by (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listResources'] to see the possible values for this operation
@@ -2264,11 +2941,18 @@ class DefaultApi
     public function listResourcesRequest(
         ?int $category = null,
         ?int $page = null,
+        ?int $limit = 10,
         ?string $order = null,
         ?string $direction = null,
         string $contentType = self::contentTypes['listResources'][0]
     ): Request
     {
+        if ($limit !== null && $limit > 20) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.listResources, must be smaller than or equal to 20.');
+        }
+        if ($limit !== null && $limit < 1) {
+            throw new InvalidArgumentException('invalid value for "$limit" when calling DefaultApi.listResources, must be bigger than or equal to 1.');
+        }
 
         $resourcePath = '/index.php?action=listResources';
         $queryParams = [];
@@ -2290,6 +2974,16 @@ class DefaultApi
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $page,
             'page', // param base name
+            'integer', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $limit,
+            'limit', // param base name
             'integer', // openApiType
             'form', // style
             true, // explode
