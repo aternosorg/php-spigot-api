@@ -113,7 +113,7 @@ class SpigotAPIClient
         ?SortDirection $direction = null,
     ): PaginatedProjectList
     {
-        $resources = $this->api->listResources(null, $page, $order?->value, $direction?->value);
+        $resources = $this->api->listResources(null, $page, null, $order?->value, $direction?->value);
 
         return new PaginatedProjectList($this, $page, $resources, $order, $direction);
     }
@@ -135,7 +135,7 @@ class SpigotAPIClient
         ?SortDirection $direction = null,
     ): PaginatedCategoryProjectList
     {
-        $resources = $this->api->listResources($category->value, $page, $order?->value, $direction?->value);
+        $resources = $this->api->listResources($category->value, $page, null, $order?->value, $direction?->value);
 
         return new PaginatedCategoryProjectList($this, $category, $page, $resources, $order, $direction);
     }
@@ -181,7 +181,7 @@ class SpigotAPIClient
         ?SortDirection $direction = null,
     ): PaginatedVersionList
     {
-        $resources = $this->api->getResourceUpdates($id, $page, $order?->value, $direction?->value);
+        $resources = $this->api->getResourceUpdates($id, $page, null, $order?->value, $direction?->value);
 
         return new PaginatedVersionList($this, $id, $page, $resources, $order, $direction);
     }
