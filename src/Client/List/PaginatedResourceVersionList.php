@@ -16,34 +16,34 @@ class PaginatedResourceVersionList extends PaginatedList
 
     protected SpigotAPIClient $client;
     protected int $resourceId;
+    protected ?int $limit;
     protected ?ResourceVersionOrder $order;
     protected ?SortDirection $direction;
-    protected ?int $limit;
 
     /**
      * @param SpigotAPIClient $client
      * @param int $resourceId
      * @param int $page
      * @param ResourceVersionModel[] $resourceVersions
+     * @param int|null $limit
      * @param ResourceVersionOrder|null $order
      * @param SortDirection|null $direction
-     * @param int|null $limit
      */
     public function __construct(
         SpigotAPIClient       $client,
         int                   $resourceId,
         int                   $page,
         array                 $resourceVersions,
+        ?int                  $limit = null,
         ?ResourceVersionOrder $order = null,
         ?SortDirection        $direction = null,
-        ?int                  $limit = null,
     )
     {
         $this->client = $client;
         $this->resourceId = $resourceId;
+        $this->limit = $limit;
         $this->order = $order;
         $this->direction = $direction;
-        $this->limit = $limit;
 
         $hits = count($resourceVersions);
         $wrappedVersions = array_map(
@@ -56,6 +56,6 @@ class PaginatedResourceVersionList extends PaginatedList
 
     public function getPage(int $page): static
     {
-        return $this->client->getResourceVersions($this->resourceId, $page, $this->order, $this->direction, $this->limit);
+        return $this->client->getResourceVersions($this->resourceId, $page, $this->limit, $this->order, $this->direction);
     }
 }

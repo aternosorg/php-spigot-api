@@ -57,20 +57,20 @@ class Resource extends ResourceModel
      * This sends a request to the SpigotMC API every time it is called.
      *
      * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @param ResourceUpdateOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
-     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceUpdateList
      * @throws ApiException
      */
     public function fetchResourceUpdates(
         int                  $page = 1,
+        ?int                 $limit = null,
         ?ResourceUpdateOrder $order = null,
         ?SortDirection       $direction = null,
-        ?int                 $limit = null,
     ): PaginatedResourceUpdateList
     {
-        return $this->client->getResourceUpdates($this->getId(), $page, $order, $direction, $limit);
+        return $this->client->getResourceUpdates($this->getId(), $page, $limit, $order, $direction);
     }
 
     /**
@@ -79,19 +79,19 @@ class Resource extends ResourceModel
      * This sends a request to the SpigotMC API every time it is called.
      *
      * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @param ResourceVersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
-     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceVersionList
      * @throws ApiException
      */
     public function fetchResourceVersions(
         int                   $page = 1,
+        ?int                  $limit = null,
         ?ResourceVersionOrder $order = null,
         ?SortDirection        $direction = null,
-        ?int                  $limit = null,
     ): PaginatedResourceVersionList
     {
-        return $this->client->getResourceVersions($this->getId(), $page, $order, $direction, $limit);
+        return $this->client->getResourceVersions($this->getId(), $page, $limit, $order, $direction);
     }
 }

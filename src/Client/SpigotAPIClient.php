@@ -103,22 +103,22 @@ class SpigotAPIClient
      * List resources
      *
      * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @param ResourceOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
-     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceList
      * @throws ApiException
      */
     public function listResources(
         int            $page = 1,
+        ?int           $limit = null,
         ?ResourceOrder $order = null,
         ?SortDirection $direction = null,
-        ?int           $limit = null,
     ): PaginatedResourceList
     {
         $resources = $this->api->listResources(null, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedResourceList($this, $page, $resources, $order, $direction, $limit);
+        return new PaginatedResourceList($this, $page, $resources, $limit, $order, $direction);
     }
 
     /**
@@ -126,23 +126,23 @@ class SpigotAPIClient
      *
      * @param Category $category
      * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @param ResourceOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
-     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedCategoryResourceList
      * @throws ApiException
      */
     public function listResourcesForCategory(
         Category       $category,
         int            $page = 1,
+        ?int           $limit = null,
         ?ResourceOrder $order = null,
         ?SortDirection $direction = null,
-        ?int           $limit = null,
     ): PaginatedCategoryResourceList
     {
         $resources = $this->api->listResources($category->value, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedCategoryResourceList($this, $category, $page, $resources, $order, $direction, $limit);
+        return new PaginatedCategoryResourceList($this, $category, $page, $resources, $limit, $order, $direction);
     }
 
     /**
@@ -174,23 +174,23 @@ class SpigotAPIClient
      *
      * @param int $id The resource ID
      * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @param ResourceUpdateOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
-     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceUpdateList
      * @throws ApiException
      */
     public function getResourceUpdates(
         int                  $id,
         int                  $page = 1,
+        ?int                 $limit = null,
         ?ResourceUpdateOrder $order = null,
         ?SortDirection       $direction = null,
-        ?int                 $limit = null,
     ): PaginatedResourceUpdateList
     {
         $resources = $this->api->getResourceUpdates($id, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedResourceUpdateList($this, $id, $page, $resources, $order, $direction, $limit);
+        return new PaginatedResourceUpdateList($this, $id, $page, $resources, $limit, $order, $direction);
     }
 
     /**
@@ -210,23 +210,23 @@ class SpigotAPIClient
      *
      * @param int $id The resource ID
      * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @param ResourceVersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
-     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceVersionList
      * @throws ApiException
      */
     public function getResourceVersions(
         int                   $id,
         int                   $page = 1,
+        ?int                  $limit = null,
         ?ResourceVersionOrder $order = null,
         ?SortDirection        $direction = null,
-        ?int                  $limit = null,
     ): PaginatedResourceVersionList
     {
         $resourceVersions = $this->api->getResourceVersions($id, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedResourceVersionList($this, $id, $page, $resourceVersions, $order, $direction, $limit);
+        return new PaginatedResourceVersionList($this, $id, $page, $resourceVersions, $limit, $order, $direction);
     }
 
     /**

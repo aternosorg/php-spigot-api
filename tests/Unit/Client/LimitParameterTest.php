@@ -5,6 +5,9 @@ namespace Aternos\SpigotApi\Tests\Unit\Client;
 use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\Author;
 use Aternos\SpigotApi\Client\Category;
+use Aternos\SpigotApi\Client\ResourceOrder;
+use Aternos\SpigotApi\Client\ResourceUpdateOrder;
+use Aternos\SpigotApi\Client\SortDirection;
 use Aternos\SpigotApi\Model\Author as AuthorModel;
 use Aternos\SpigotApi\Tests\TestCase;
 use GuzzleHttp\Client;
@@ -60,6 +63,42 @@ class LimitParameterTest extends TestCase
         $this->apiClient->listResources();
 
         $this->assertArrayNotHasKey("limit", $this->getQueryParameters());
+    }
+
+    /**
+     * Page and limit come first, order and direction after them.
+     *
+     * @throws ApiException
+     */
+    public function testListResourcesTakesLimitBeforeOrderAndDirection(): void
+    {
+        $this->respondWith("listResources", 2);
+
+        $this->apiClient->listResources(1, 5, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC)->getNextPage();
+
+        foreach ([0, 1] as $requestIndex) {
+            $queryParameters = $this->getQueryParameters($requestIndex);
+            $this->assertEquals("5", $queryParameters["limit"]);
+            $this->assertEquals("download_count", $queryParameters["order"]);
+            $this->assertEquals("desc", $queryParameters["direction"]);
+        }
+    }
+
+    /**
+     * @throws ApiException
+     */
+    public function testGetResourceUpdatesTakesLimitBeforeOrderAndDirection(): void
+    {
+        $this->respondWith("getResourceUpdates", 2);
+
+        $this->apiClient->getResourceUpdates(2, 1, 3, ResourceUpdateOrder::POST_DATE, SortDirection::DESC)->getNextPage();
+
+        foreach ([0, 1] as $requestIndex) {
+            $queryParameters = $this->getQueryParameters($requestIndex);
+            $this->assertEquals("3", $queryParameters["limit"]);
+            $this->assertEquals("post_date", $queryParameters["order"]);
+            $this->assertEquals("desc", $queryParameters["direction"]);
+        }
     }
 
     /**

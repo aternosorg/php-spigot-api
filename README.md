@@ -74,9 +74,9 @@ To list all resources on SpigotMC (paginated) for a given page, use `listResourc
 
 **Parameters**
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 - `?ResourceOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
-- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\ResourceOrder;
@@ -97,7 +97,7 @@ foreach ($resources as $resource) {
 
 // list the most downloaded resources
 // the order is kept when navigating with getNextPage() / getPreviousPage()
-$resources = $spigotClient->listResources(1, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+$resources = $spigotClient->listResources(1, order: ResourceOrder::DOWNLOAD_COUNT, direction: SortDirection::DESC);
 
 // list 20 resources per page instead of 10
 $resources = $spigotClient->listResources(limit: 20);
@@ -111,9 +111,9 @@ To list all resources on SpigotMC (paginated) for a given category and page, use
 **Parameters**
 - `Category $category`. Required. The category to filter by. From `Aternos\SpigotApi\Client\Category` enum.
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 - `?ResourceOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
-- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\Category;
@@ -134,7 +134,7 @@ foreach ($resources as $resource) {
 }
 
 // list the most recently updated resources in a category
-$resources = $spigotClient->listResourcesForCategory(Category::SPIGOT, 1, ResourceOrder::LAST_UPDATE, SortDirection::DESC);
+$resources = $spigotClient->listResourcesForCategory(Category::SPIGOT, 1, order: ResourceOrder::LAST_UPDATE, direction: SortDirection::DESC);
 ```
 ## Resources
 
@@ -173,7 +173,7 @@ $resource = $spigotClient->getResource(2);
 $resourceUpdates = $resource->fetchResourceUpdates();
 
 // fetch the newest resource updates first
-$resourceUpdates = $resource->fetchResourceUpdates(1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+$resourceUpdates = $resource->fetchResourceUpdates(1, order: ResourceUpdateOrder::POST_DATE, direction: SortDirection::DESC);
 
 // fetch 20 resource updates per page
 $resourceUpdates = $resource->fetchResourceUpdates(limit: 20);
@@ -278,9 +278,9 @@ To fetch paginated updates for a resource, use `getResourceUpdates()`.
 **Parameters**
 - `int $id`. Required. The numeric id of the resource.
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 - `?ResourceUpdateOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceUpdateOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
-- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\ResourceUpdateOrder;
@@ -292,7 +292,7 @@ foreach ($resourceUpdates as $resourceUpdate) {
 }
 
 // list the newest resource updates first
-$resourceUpdates = $spigotClient->getResourceUpdates(2, 1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+$resourceUpdates = $spigotClient->getResourceUpdates(2, 1, order: ResourceUpdateOrder::POST_DATE, direction: SortDirection::DESC);
 ```
 
 ### getResourceUpdate()
@@ -331,15 +331,15 @@ To fetch paginated resource versions for a resource, including versions without 
 **Parameters**
 - `int $id`. Required. The numeric id of the resource.
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 - `?ResourceVersionOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceVersionOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
-- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\ResourceVersionOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 
-$resourceVersions = $spigotClient->getResourceVersions(2, 1, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+$resourceVersions = $spigotClient->getResourceVersions(2, 1, order: ResourceVersionOrder::RELEASE_DATE, direction: SortDirection::DESC);
 foreach ($resourceVersions as $resourceVersion) {
     echo $resourceVersion->getVersion() . PHP_EOL;
 }
@@ -389,6 +389,14 @@ The wrappers now use the names of the API actions, so that resource updates and 
 | `Author::fetchProjects()` | `Author::fetchResources()` |
 | `Version::fetchProject()` | `ResourceUpdate::fetchResource()` |
 | `Version::getProjectId()` | `ResourceUpdate::getResourceId()` |
+
+All methods that return a paginated list now take their parameters in the order `page`, `limit`, `order`, `direction`, so that page and limit as well as order and direction stay together.
+In 3.x, `limit` was the last parameter.
+Pass `order` and `direction` as named arguments to skip `limit`:
+```php
+$resources = $spigotClient->listResources(1, order: ResourceOrder::DOWNLOAD_COUNT, direction: SortDirection::DESC);
+```
+
 
 ## Updating the generated code
 Update the generated code by installing the [openapi generator](https://openapi-generator.tech/docs/installation) and running:

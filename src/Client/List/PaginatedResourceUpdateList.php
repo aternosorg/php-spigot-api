@@ -16,34 +16,34 @@ class PaginatedResourceUpdateList extends PaginatedList
 
     protected SpigotAPIClient $client;
     protected int $resourceId;
+    protected ?int $limit;
     protected ?ResourceUpdateOrder $order;
     protected ?SortDirection $direction;
-    protected ?int $limit;
 
     /**
      * @param SpigotAPIClient $client
      * @param int $resourceId
      * @param int $page
      * @param ResourceUpdateModel[] $updates
+     * @param int|null $limit
      * @param ResourceUpdateOrder|null $order
      * @param SortDirection|null $direction
-     * @param int|null $limit
      */
     public function __construct(
         SpigotAPIClient      $client,
         int                  $resourceId,
         int                  $page,
         array                $updates,
+        ?int                 $limit = null,
         ?ResourceUpdateOrder $order = null,
         ?SortDirection       $direction = null,
-        ?int                 $limit = null,
     )
     {
         $this->client = $client;
         $this->resourceId = $resourceId;
+        $this->limit = $limit;
         $this->order = $order;
         $this->direction = $direction;
-        $this->limit = $limit;
 
         $hits = count($updates);
         $wrappedUpdates = array_map(fn(ResourceUpdateModel $update) => new ResourceUpdate($this->client, $update), $updates);
@@ -53,6 +53,6 @@ class PaginatedResourceUpdateList extends PaginatedList
 
     public function getPage(int $page): static
     {
-        return $this->client->getResourceUpdates($this->resourceId, $page, $this->order, $this->direction, $this->limit);
+        return $this->client->getResourceUpdates($this->resourceId, $page, $this->limit, $this->order, $this->direction);
     }
 }

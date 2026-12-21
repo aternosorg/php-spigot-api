@@ -121,12 +121,12 @@ class PaginatedResourceUpdateListTest extends TestCase
     {
         $mockedApiClient = $this->createMock(SpigotAPIClient::class);
 
-        $page1 = new PaginatedResourceUpdateList($mockedApiClient, 100, 1, [new ResourceUpdateModel(['id' => 1, 'resource_id' => 100])], ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
-        $page2 = new PaginatedResourceUpdateList($mockedApiClient, 100, 2, [new ResourceUpdateModel(['id' => 2, 'resource_id' => 100])], ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+        $page1 = new PaginatedResourceUpdateList($mockedApiClient, 100, 1, [new ResourceUpdateModel(['id' => 1, 'resource_id' => 100])], null, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
+        $page2 = new PaginatedResourceUpdateList($mockedApiClient, 100, 2, [new ResourceUpdateModel(['id' => 2, 'resource_id' => 100])], null, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
 
         $mockedApiClient->expects($this->once())
             ->method('getResourceUpdates')
-            ->with(100, 2, ResourceUpdateOrder::POST_DATE, SortDirection::DESC)
+            ->with(100, 2, null, ResourceUpdateOrder::POST_DATE, SortDirection::DESC)
             ->willReturn($page2);
 
         $this->assertSame($page2, $page1->getNextPage());
