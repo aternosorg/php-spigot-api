@@ -7,6 +7,7 @@ use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\List\PaginatedAuthorProjectList;
 use Aternos\SpigotApi\Client\List\PaginatedCategoryProjectList;
 use Aternos\SpigotApi\Client\List\PaginatedProjectList;
+use Aternos\SpigotApi\Client\List\PaginatedResourceVersionList;
 use Aternos\SpigotApi\Client\List\PaginatedVersionList;
 use Aternos\SpigotApi\Configuration;
 use Composer\InstalledVersions;
@@ -190,6 +191,42 @@ class SpigotAPIClient
         $resources = $this->api->getResourceUpdates($id, $page, $limit, $order?->value, $direction?->value);
 
         return new PaginatedVersionList($this, $id, $page, $resources, $order, $direction, $limit);
+    }
+
+    /**
+     * Get a resource version by ID
+     *
+     * @param int $id Resource version ID (not the ID of its update)
+     * @return ResourceVersion
+     * @throws ApiException
+     */
+    public function getResourceVersion(int $id): ResourceVersion
+    {
+        return new ResourceVersion($this, $this->api->getResourceVersion($id));
+    }
+
+    /**
+     * Get a list of resource versions from a project, including versions without an update
+     *
+     * @param int $id The project ID
+     * @param int $page
+     * @param ResourceVersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
+     * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
+     * @return PaginatedResourceVersionList
+     * @throws ApiException
+     */
+    public function getProjectResourceVersions(
+        int                   $id,
+        int                   $page = 1,
+        ?ResourceVersionOrder $order = null,
+        ?SortDirection        $direction = null,
+        ?int                  $limit = null,
+    ): PaginatedResourceVersionList
+    {
+        $resourceVersions = $this->api->getResourceVersions($id, $page, $limit, $order?->value, $direction?->value);
+
+        return new PaginatedResourceVersionList($this, $id, $page, $resourceVersions, $order, $direction, $limit);
     }
 
     /**

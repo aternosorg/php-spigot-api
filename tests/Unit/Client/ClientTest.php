@@ -5,6 +5,7 @@ namespace Aternos\SpigotApi\Tests\Unit\Client;
 use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\Category;
 use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\ResourceVersionOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 use Aternos\SpigotApi\Client\VersionOrder;
 use Aternos\SpigotApi\Tests\TestCase;
@@ -243,6 +244,71 @@ class ClientTest extends TestCase
         $queryParameters = Query::parse($request->getUri()->getQuery());
         $this->assertEquals("2", $queryParameters["id"]);
         $this->assertEquals("post_date", $queryParameters["order"]);
+        $this->assertEquals("desc", $queryParameters["direction"]);
+    }
+
+    /**
+     * @throws ApiException
+     */
+    public function testGetResourceVersion(): void
+    {
+        $handler = new MockHandler([
+            new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceVersion.json")),
+        ]);
+        $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
+
+        $resourceVersion = $this->apiClient->getResourceVersion(348709);
+        $this->assertSame(348709, $resourceVersion->getId());
+        $this->assertSame(6245, $resourceVersion->getProjectId());
+        $this->assertSame(352711, $resourceVersion->getUpdateId());
+        $this->assertSame("2.10.9", $resourceVersion->getVersion());
+        $this->assertSame(282429, $resourceVersion->getDownloadCount());
+        $this->assertSame(1596535200, $resourceVersion->getReleaseDate());
+        $this->assertSame("", $resourceVersion->getExternalDownloadUrl());
+    }
+
+    /**
+     * @throws ApiException
+     */
+    public function testGetProjectResourceVersions(): void
+    {
+        $handler = new MockHandler([
+            new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceVersions.json")),
+        ]);
+        $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
+
+        $resourceVersions = $this->apiClient->getProjectResourceVersions(57242);
+        $this->assertValidPaginatedList($resourceVersions);
+        $this->assertCount(2, $resourceVersions);
+        $this->assertTrue($resourceVersions[0]->hasUpdate());
+        $this->assertNull($resourceVersions[1]->getUpdateId());
+
+        foreach ($resourceVersions as $resourceVersion) {
+            $this->assertSame(57242, $resourceVersion->getProjectId());
+        }
+    }
+
+    /**
+     * @throws ApiException
+     */
+    public function testGetProjectResourceVersionsWithOrder(): void
+    {
+        $history = [];
+        $handler = new MockHandler([
+            new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceVersions.json")),
+        ]);
+        $handlerStack = HandlerStack::create($handler);
+        $handlerStack->push(Middleware::history($history));
+        $this->apiClient->setHttpClient(new Client(['handler' => $handlerStack]));
+
+        $this->apiClient->getProjectResourceVersions(57242, 2, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+
+        $request = $history[0]['request'];
+        $queryParameters = Query::parse($request->getUri()->getQuery());
+        $this->assertEquals("getResourceVersions", $queryParameters["action"]);
+        $this->assertEquals("57242", $queryParameters["id"]);
+        $this->assertEquals("2", $queryParameters["page"]);
+        $this->assertEquals("release_date", $queryParameters["order"]);
         $this->assertEquals("desc", $queryParameters["direction"]);
     }
 }

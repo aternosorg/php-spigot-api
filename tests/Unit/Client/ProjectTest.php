@@ -162,4 +162,23 @@ spark\'s profiler can be used to diagnose performance issues: "lag", low tick ra
             $this->assertEquals($project->getId(), $version->getProjectId());
         }
     }
+
+    /**
+     * @throws ApiException
+     */
+    public function testFetchResourceVersions(): void
+    {
+        $handler = new MockHandler([
+            new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceVersions.json")),
+        ]);
+        $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
+        $project = new Project($this->apiClient, $this->getResourceModel());
+
+        $resourceVersions = $project->fetchResourceVersions();
+        $this->assertNotEmpty($resourceVersions);
+
+        foreach ($resourceVersions as $resourceVersion) {
+            $this->assertSame($project->getId(), $resourceVersion->getProjectId());
+        }
+    }
 }
