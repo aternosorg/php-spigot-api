@@ -42,7 +42,7 @@
     },
     "scripts": {
         "generate": [
-            "openapi-generator-cli generate -c config.yaml",
+            "openapi-generator generate -c config.yaml",
             "@patch-generated-code"
         ],
         "patch-generated-code": "@php scripts/patch-generated-code.php"
