@@ -81,6 +81,7 @@ class Project extends Resource
      * @param int $page
      * @param ResourceVersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceVersionList
      * @throws ApiException
      */
@@ -88,8 +89,9 @@ class Project extends Resource
         int                   $page = 1,
         ?ResourceVersionOrder $order = null,
         ?SortDirection        $direction = null,
+        ?int                  $limit = null,
     ): PaginatedResourceVersionList
     {
-        return $this->client->getProjectResourceVersions($this->getId(), $page, $order, $direction);
+        return $this->client->getProjectResourceVersions($this->getId(), $page, $order, $direction, $limit);
     }
 }

@@ -118,6 +118,33 @@ class LimitParameterTest extends TestCase
     /**
      * @throws ApiException
      */
+    public function testGetProjectResourceVersionsSendsLimitAndKeepsItForTheNextPage(): void
+    {
+        $this->respondWith("getResourceVersions", 2);
+
+        $this->apiClient->getProjectResourceVersions(57242, 1, limit: 12)->getNextPage();
+
+        $this->assertEquals("12", $this->getQueryParameters(0)["limit"]);
+        $this->assertEquals("12", $this->getQueryParameters(1)["limit"]);
+    }
+
+    /**
+     * @throws ApiException
+     */
+    public function testProjectFetchResourceVersionsSendsLimit(): void
+    {
+        $this->respondWith("getResource");
+        $project = $this->apiClient->getProject(2);
+        $this->respondWith("getResourceVersions");
+
+        $project->fetchResourceVersions(limit: 8);
+
+        $this->assertEquals("8", $this->getQueryParameters()["limit"]);
+    }
+
+    /**
+     * @throws ApiException
+     */
     public function testProjectFetchVersionsSendsLimit(): void
     {
         $this->respondWith("getResource");

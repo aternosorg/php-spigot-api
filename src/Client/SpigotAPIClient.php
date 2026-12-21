@@ -212,6 +212,7 @@ class SpigotAPIClient
      * @param int $page
      * @param ResourceVersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedResourceVersionList
      * @throws ApiException
      */
@@ -220,11 +221,12 @@ class SpigotAPIClient
         int                   $page = 1,
         ?ResourceVersionOrder $order = null,
         ?SortDirection        $direction = null,
+        ?int                  $limit = null,
     ): PaginatedResourceVersionList
     {
-        $resourceVersions = $this->api->getResourceVersions($id, $page, null, $order?->value, $direction?->value);
+        $resourceVersions = $this->api->getResourceVersions($id, $page, $limit, $order?->value, $direction?->value);
 
-        return new PaginatedResourceVersionList($this, $id, $page, $resourceVersions, $order, $direction);
+        return new PaginatedResourceVersionList($this, $id, $page, $resourceVersions, $order, $direction, $limit);
     }
 
     /**

@@ -329,9 +329,10 @@ To fetch paginated resource versions for a project, including versions without a
 
 **Parameters**
 - `int $id`. Required. The numeric id of the project.
-- `int $page = 1`. Optional. Default: 1. The page number to retrieve. Items are paginated at 10 results per page.
+- `int $page = 1`. Optional. Default: 1. The page number to retrieve.
 - `?ResourceVersionOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceVersionOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\ResourceVersionOrder;
