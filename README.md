@@ -73,9 +73,10 @@ The API does not return the total number of results, so `getNextPage()` returns 
 To list all projects (resources) on SpigotMC (paginated) for a given page, use `listProjects()`.
 
 **Parameters**
-- `int $page = 1`. Optional. Default: 1. The page number to retrieve. Items are paginated at 10 results per page.
+- `int $page = 1`. Optional. Default: 1. The page number to retrieve.
 - `?ProjectOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ProjectOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\ProjectOrder;
@@ -97,6 +98,9 @@ foreach ($projects as $project) {
 // list the most downloaded projects
 // the order is kept when navigating with getNextPage() / getPreviousPage()
 $projects = $spigotClient->listProjects(1, ProjectOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+
+// list 20 projects per page instead of 10
+$projects = $spigotClient->listProjects(limit: 20);
 ```
 
 ### listProjectsForCategory()
@@ -106,9 +110,10 @@ To list all projects (resources) on SpigotMC (paginated) for a given category an
 
 **Parameters**
 - `Category $category`. Required. The category to filter by. From `Aternos\SpigotApi\Client\Category` enum.
-- `int $page = 1`. Optional. Default: 1. The page number to retrieve. Items are paginated at 10 results per page.
+- `int $page = 1`. Optional. Default: 1. The page number to retrieve.
 - `?ProjectOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ProjectOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\Category;
@@ -170,6 +175,9 @@ $versions = $project->fetchVersions();
 // fetch the newest versions first
 $versions = $project->fetchVersions(1, VersionOrder::POST_DATE, SortDirection::DESC);
 
+// fetch 20 versions per page
+$versions = $project->fetchVersions(limit: 20);
+
 // fetch the full author from the API
 $author = $project->fetchAuthor();
 ```
@@ -228,6 +236,9 @@ $author = $spigotClient->getAuthor(1);
 
 // fetch the projects from the API as a PaginatedAuthorProjectList (sends a request)
 $projects = $author->fetchProjects();
+
+// fetch the second page with 20 projects per page
+$projects = $author->fetchProjects(2, 20);
 ```
 
 ### getAuthorProjects()
@@ -237,7 +248,8 @@ To list all projects for an author (paginated), use `getAuthorProjects()`.
 
 **Parameters**
 - `int $id`. Required. The numeric id of the author.
-- `int $page = 1`. Optional. Default: 1. The page number to retrieve. Items are paginated at 10 results per page.
+- `int $page = 1`. Optional. Default: 1. The page number to retrieve.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 // list all projects from Luck
@@ -264,9 +276,10 @@ To fetch paginated updates for a project, use `getProjectVersions()`.
 
 **Parameters**
 - `int $id`. Required. The numeric id of the project.
-- `int $page = 1`. Optional. Default: 1. The page number to retrieve. Items are paginated at 10 results per page.
+- `int $page = 1`. Optional. Default: 1. The page number to retrieve.
 - `?VersionOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\VersionOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
+- `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\SortDirection;

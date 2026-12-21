@@ -32,11 +32,13 @@ class Author extends AuthorModel
      *
      * This sends a request to the SpigotMC API every time it is called.
      *
+     * @param int $page
+     * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
      * @return PaginatedAuthorProjectList
      * @throws ApiException
      */
-    public function fetchProjects(): PaginatedAuthorProjectList
+    public function fetchProjects(int $page = 1, ?int $limit = null): PaginatedAuthorProjectList
     {
-        return $this->client->getAuthorProjects($this->getId());
+        return $this->client->getAuthorProjects($this->getId(), $page, $limit);
     }
 }
