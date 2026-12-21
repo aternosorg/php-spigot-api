@@ -42,7 +42,7 @@ The exception code is the HTTP status code of the response.
 use Aternos\SpigotApi\ApiException;
 
 try {
-    $project = $spigotClient->getProject(2);
+    $resource = $spigotClient->getResource(2);
 } catch (ApiException $e) {
     echo $e->getCode() . PHP_EOL;
     var_dump($e->getResponseBody());
@@ -67,122 +67,122 @@ The result list implements `Iterator`, `ArrayAccess` and `Countable` so it can b
 It also has a `getResults()` method returning the underlying array.
 The API does not return the total number of results, so `getNextPage()` returns an empty list after the last page.
 
-### listProjects()
+### listResources()
 [XenforoResourceManagerAPI#listResources](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#listresources)
 
-To list all projects (resources) on SpigotMC (paginated) for a given page, use `listProjects()`.
+To list all resources on SpigotMC (paginated) for a given page, use `listResources()`.
 
 **Parameters**
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
-- `?ProjectOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ProjectOrder` enum.
+- `?ResourceOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
 - `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
-use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\ResourceOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 
-$projects = $spigotClient->listProjects(1);
+$resources = $spigotClient->listResources(1);
 
-foreach ($projects as $project) {
+foreach ($resources as $resource) {
     // wrappers extend the generated models, so all getters can be used directly
-    echo $project->getTitle() . PHP_EOL;
+    echo $resource->getTitle() . PHP_EOL;
 }
 
-$projects = $projects->getNextPage();
+$resources = $resources->getNextPage();
 
-foreach ($projects as $project) {
-    echo $project->getTitle() . PHP_EOL;
+foreach ($resources as $resource) {
+    echo $resource->getTitle() . PHP_EOL;
 }
 
-// list the most downloaded projects
+// list the most downloaded resources
 // the order is kept when navigating with getNextPage() / getPreviousPage()
-$projects = $spigotClient->listProjects(1, ProjectOrder::DOWNLOAD_COUNT, SortDirection::DESC);
+$resources = $spigotClient->listResources(1, ResourceOrder::DOWNLOAD_COUNT, SortDirection::DESC);
 
-// list 20 projects per page instead of 10
-$projects = $spigotClient->listProjects(limit: 20);
+// list 20 resources per page instead of 10
+$resources = $spigotClient->listResources(limit: 20);
 ```
 
-### listProjectsForCategory()
+### listResourcesForCategory()
 [XenforoResourceManagerAPI#listResources](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#listresources)
 
-To list all projects (resources) on SpigotMC (paginated) for a given category and page, use `listProjectsForCategory()`.
+To list all resources on SpigotMC (paginated) for a given category and page, use `listResourcesForCategory()`.
 
 **Parameters**
 - `Category $category`. Required. The category to filter by. From `Aternos\SpigotApi\Client\Category` enum.
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
-- `?ProjectOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ProjectOrder` enum.
+- `?ResourceOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
 - `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
 use Aternos\SpigotApi\Client\Category;
-use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\ResourceOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 
-$projects = $spigotClient->listProjectsForCategory(Category::SPIGOT, 1);
+$resources = $spigotClient->listResourcesForCategory(Category::SPIGOT, 1);
 
-foreach ($projects as $project) {
+foreach ($resources as $resource) {
     // wrappers extend the generated models, so all getters can be used directly
-    echo $project->getTitle() . PHP_EOL;
+    echo $resource->getTitle() . PHP_EOL;
 }
 
-$projects = $projects->getNextPage();
+$resources = $resources->getNextPage();
 
-foreach ($projects as $project) {
-    echo $project->getTitle() . PHP_EOL;
+foreach ($resources as $resource) {
+    echo $resource->getTitle() . PHP_EOL;
 }
 
-// list the most recently updated projects in a category
-$projects = $spigotClient->listProjectsForCategory(Category::SPIGOT, 1, ProjectOrder::LAST_UPDATE, SortDirection::DESC);
+// list the most recently updated resources in a category
+$resources = $spigotClient->listResourcesForCategory(Category::SPIGOT, 1, ResourceOrder::LAST_UPDATE, SortDirection::DESC);
 ```
-## Projects / Resources
+## Resources
 
-### getProject()
+### getResource()
 [XenforoResourceManagerAPI#getResource](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresource)
 
-To get a single project (resource) by its numeric id, use `getProject()`.
+To get a single resource by its numeric id, use `getResource()`.
 
 **Parameters**
-- `int $id`. Required. The numeric id of the project.
+- `int $id`. Required. The numeric id of the resource.
 
 ```php
-// get a specific project (by numeric id)
-$project = $spigotClient->getProject(2);
+// get a specific resource (by numeric id)
+$resource = $spigotClient->getResource(2);
 
 // the wrapper extends the generated model, so all getters of the model can be used directly
-$id = $project->getId();
-$title = $project->getTitle();
-$description = $project->getDescription();
+$id = $resource->getId();
+$title = $resource->getTitle();
+$description = $resource->getDescription();
 
 // the category as an Aternos\SpigotApi\Client\Category enum
-$category = $project->getCategoryType();
+$category = $resource->getCategoryType();
 ```
 
 ### More information
-To request more information about a project from the API, use the methods on the `Project` wrapper.
+To request more information about a resource from the API, use the methods on the `Resource` wrapper.
 
 ```php
+use Aternos\SpigotApi\Client\ResourceUpdateOrder;
 use Aternos\SpigotApi\Client\SortDirection;
-use Aternos\SpigotApi\Client\VersionOrder;
 
-// get a specific project (by numeric id)
-$project = $spigotClient->getProject(2);
+// get a specific resource (by numeric id)
+$resource = $spigotClient->getResource(2);
 
-// fetch the versions from the API as a PaginatedVersionList (sends a request)
-$versions = $project->fetchVersions();
+// fetch the resource updates from the API as a PaginatedResourceUpdateList (sends a request)
+$resourceUpdates = $resource->fetchResourceUpdates();
 
-// fetch the newest versions first
-$versions = $project->fetchVersions(1, VersionOrder::POST_DATE, SortDirection::DESC);
+// fetch the newest resource updates first
+$resourceUpdates = $resource->fetchResourceUpdates(1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
 
-// fetch 20 versions per page
-$versions = $project->fetchVersions(limit: 20);
+// fetch 20 resource updates per page
+$resourceUpdates = $resource->fetchResourceUpdates(limit: 20);
 
 // fetch the full author from the API
-$author = $project->fetchAuthor();
+$author = $resource->fetchAuthor();
 ```
 
-`$project->getAuthor()` and `$project->getCategory()` are the getters of the generated model.
+`$resource->getAuthor()` and `$resource->getCategory()` are the getters of the generated model.
 They only contain the id and username of the author and the id, title and description of the category, and do not send a request.
 
 ## Authors
@@ -234,17 +234,17 @@ To request more information about an author from the API, use the methods on the
 // get a specific author (by numeric id)
 $author = $spigotClient->getAuthor(1);
 
-// fetch the projects from the API as a PaginatedAuthorProjectList (sends a request)
-$projects = $author->fetchProjects();
+// fetch the resources from the API as a PaginatedAuthorResourceList (sends a request)
+$resources = $author->fetchResources();
 
-// fetch the second page with 20 projects per page
-$projects = $author->fetchProjects(2, 20);
+// fetch the second page with 20 resources per page
+$resources = $author->fetchResources(2, 20);
 ```
 
-### getAuthorProjects()
+### getResourcesByAuthor()
 [XenforoResourceManagerAPI#getResourcesByAuthor](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourcesbyauthor)
 
-To list all projects for an author (paginated), use `getAuthorProjects()`.
+To list all resources for an author (paginated), use `getResourcesByAuthor()`.
 
 **Parameters**
 - `int $id`. Required. The numeric id of the author.
@@ -252,83 +252,84 @@ To list all projects for an author (paginated), use `getAuthorProjects()`.
 - `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
-// list all projects from Luck
-$projects = $spigotClient->getAuthorProjects(100356);
-foreach ($projects as $project) {
-    echo $project->getTitle() . PHP_EOL;
+// list all resources from Luck
+$resources = $spigotClient->getResourcesByAuthor(100356);
+foreach ($resources as $resource) {
+    echo $resource->getTitle() . PHP_EOL;
 }
 ```
 
-## Resource Updates / Project Versions
+## Resource Updates / Resource Versions
 
 SpigotMC has two kinds of versions:
 - A **resource update** is a post on the "Updates" tab with a title and a changelog message.
-  The wrappers call these `Version` for historical reasons (`getVersion()`, `getProjectVersions()`).
-- A **resource version** is a released file with a version string, download count and release date (`ResourceVersion`).
+  Use `getResourceUpdate()`, `getResourceUpdates()` and the `ResourceUpdate` wrapper for them.
+- A **resource version** is a released file with a version string, download count and release date.
+  Use `getResourceVersion()`, `getResourceVersions()` and the `ResourceVersion` wrapper for them.
   Every update belongs to a version, but not every version has an update, e.g. the initial release.
 
 Use updates for changelogs and resource versions for a complete list of releases.
 
-### getProjectVersions()
+### getResourceUpdates()
 [XenforoResourceManagerAPI#getResourceUpdates](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourceupdates)
 
-To fetch paginated updates for a project, use `getProjectVersions()`.
+To fetch paginated updates for a resource, use `getResourceUpdates()`.
 
 **Parameters**
-- `int $id`. Required. The numeric id of the project.
+- `int $id`. Required. The numeric id of the resource.
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
-- `?VersionOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\VersionOrder` enum.
+- `?ResourceUpdateOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceUpdateOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
 - `?int $limit = null`. Optional. Default: `null` (API default: 10). The number of results per page, from 1 to 20. It is kept when navigating with `getNextPage()` / `getPreviousPage()`.
 
 ```php
+use Aternos\SpigotApi\Client\ResourceUpdateOrder;
 use Aternos\SpigotApi\Client\SortDirection;
-use Aternos\SpigotApi\Client\VersionOrder;
 
-$versions = $spigotClient->getProjectVersions(2);
-foreach ($versions as $version) {
-    echo $version->getTitle() . PHP_EOL;
+$resourceUpdates = $spigotClient->getResourceUpdates(2);
+foreach ($resourceUpdates as $resourceUpdate) {
+    echo $resourceUpdate->getTitle() . PHP_EOL;
 }
 
-// list the newest versions first
-$versions = $spigotClient->getProjectVersions(2, 1, VersionOrder::POST_DATE, SortDirection::DESC);
+// list the newest resource updates first
+$resourceUpdates = $spigotClient->getResourceUpdates(2, 1, ResourceUpdateOrder::POST_DATE, SortDirection::DESC);
 ```
 
-### getVersion()
+### getResourceUpdate()
 [XenforoResourceManagerAPI#getResourceUpdate](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourceupdate)
 
-To fetch a specific update by its id, use `getVersion()`.
+To fetch a specific update by its id, use `getResourceUpdate()`.
 
 **Parameters**
-- `int $id`. Required. The numeric id of the version.
+- `int $id`. Required. The numeric id of the resource update.
 
 ```php
-$version = $spigotClient->getVersion(352711);
-echo $version->getTitle() . PHP_EOL;
-echo $version->getMessage() . PHP_EOL;
+$resourceUpdate = $spigotClient->getResourceUpdate(352711);
+echo $resourceUpdate->getTitle() . PHP_EOL;
+echo $resourceUpdate->getMessage() . PHP_EOL;
 ```
 
 ### More information
-To request more information about a version from the API, use the methods on the `Version` wrapper.
+To request more information about a resource update from the API, use the methods on the `ResourceUpdate` wrapper.
 
 ```php
-// get a specific version (by numeric id)
-$version = $spigotClient->getVersion(352711);
+// get a specific resource update (by numeric id)
+$resourceUpdate = $spigotClient->getResourceUpdate(352711);
 
-// get the ID of the project this version belongs to
-$projectId = $version->getProjectId();
+// get the ID of the resource this update belongs to
+$resourceId = $resourceUpdate->getResourceId();
 
-// fetch the project from the API as a Project wrapper (sends a request)
-$project = $version->fetchProject();
+// fetch the resource from the API as a Resource wrapper (sends a request)
+$resource = $resourceUpdate->fetchResource();
 ```
 
-### getProjectResourceVersions()
+### getResourceVersions()
 [XenforoResourceManagerAPI#getResourceVersions](https://github.com/SpigotMC/XenforoResourceManagerAPI?tab=readme-ov-file#getresourceversions)
 
-To fetch paginated resource versions for a project, including versions without an update, use `getProjectResourceVersions()` or `$project->fetchResourceVersions()`.
+To fetch paginated resource versions for a resource, including versions without an update, use `getResourceVersions()` or `$resource->fetchResourceVersions()`.
 
 **Parameters**
-- `int $id`. Required. The numeric id of the project.
+- `int $id`. Required. The numeric id of the resource.
 - `int $page = 1`. Optional. Default: 1. The page number to retrieve.
 - `?ResourceVersionOrder $order = null`. Optional. Default: `null` (API default: `id`). The field to order the results by. From `Aternos\SpigotApi\Client\ResourceVersionOrder` enum.
 - `?SortDirection $direction = null`. Optional. Default: `null` (API default: `asc`). The direction to order the results by. From `Aternos\SpigotApi\Client\SortDirection` enum.
@@ -338,7 +339,7 @@ To fetch paginated resource versions for a project, including versions without a
 use Aternos\SpigotApi\Client\ResourceVersionOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 
-$resourceVersions = $spigotClient->getProjectResourceVersions(2, 1, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
+$resourceVersions = $spigotClient->getResourceVersions(2, 1, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
 foreach ($resourceVersions as $resourceVersion) {
     echo $resourceVersion->getVersion() . PHP_EOL;
 }
@@ -358,12 +359,40 @@ $resourceVersion = $spigotClient->getResourceVersion(348709);
 // false if this version was released without an update
 $resourceVersion->hasUpdate();
 
-// fetch the update as a Version wrapper, null if there is none (sends a request)
-$version = $resourceVersion->fetchUpdate();
+// fetch the update as a ResourceUpdate wrapper, null if there is none (sends a request)
+$resourceUpdate = $resourceVersion->fetchResourceUpdate();
 
-// fetch the project from the API as a Project wrapper (sends a request)
-$project = $resourceVersion->fetchProject();
+// fetch the resource from the API as a Resource wrapper (sends a request)
+$resource = $resourceVersion->fetchResource();
 ```
+
+## Upgrading from 3.x
+The wrappers now use the names of the API actions, so that resource updates and resource versions can no longer be confused.
+
+| 3.x | 4.x |
+|-----|-----|
+| `Project` | `Resource` |
+| `Version` | `ResourceUpdate` |
+| `ProjectOrder` | `ResourceOrder` |
+| `VersionOrder` | `ResourceUpdateOrder` |
+| `PaginatedProjectList` | `PaginatedResourceList` |
+| `PaginatedCategoryProjectList` | `PaginatedCategoryResourceList` |
+| `PaginatedAuthorProjectList` | `PaginatedAuthorResourceList` |
+| `PaginatedVersionList` | `PaginatedResourceUpdateList` |
+| `listProjects()` | `listResources()` |
+| `listProjectsForCategory()` | `listResourcesForCategory()` |
+| `getProject()` | `getResource()` |
+| `getVersion()` | `getResourceUpdate()` |
+| `getProjectVersions()` | `getResourceUpdates()` |
+| `getAuthorProjects()` | `getResourcesByAuthor()` |
+| `getProjectResourceVersions()` | `getResourceVersions()` |
+| `Project::fetchVersions()` | `Resource::fetchResourceUpdates()` |
+| `Author::fetchProjects()` | `Author::fetchResources()` |
+| `Version::fetchProject()` | `ResourceUpdate::fetchResource()` |
+| `Version::getProjectId()` | `ResourceUpdate::getResourceId()` |
+| `ResourceVersion::fetchProject()` | `ResourceVersion::fetchResource()` |
+| `ResourceVersion::fetchUpdate()` | `ResourceVersion::fetchResourceUpdate()` |
+| `ResourceVersion::getProjectId()` | `ResourceVersion::getResourceId()` |
 
 ## Updating the generated code
 Update the generated code by installing the [openapi generator](https://openapi-generator.tech/docs/installation) and running:

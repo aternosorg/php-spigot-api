@@ -4,8 +4,8 @@ namespace Aternos\SpigotApi\Tests\Unit\Client;
 
 use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\Category;
-use Aternos\SpigotApi\Client\Project;
-use Aternos\SpigotApi\Model\Resource;
+use Aternos\SpigotApi\Client\Resource;
+use Aternos\SpigotApi\Model\Resource as ResourceModel;
 use Aternos\SpigotApi\Model\ResourceAuthor;
 use Aternos\SpigotApi\Model\ResourceCategory;
 use Aternos\SpigotApi\Tests\TestCase;
@@ -14,16 +14,16 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 
-class ProjectTest extends TestCase
+class ResourceTest extends TestCase
 {
-    protected function getResourceModel(): Resource
+    protected function getResourceModel(): ResourceModel
     {
         $author = new ResourceAuthor([
             'id' => 100356,
             'username' => 'Luck'
         ]);
 
-        return new Resource([
+        return new ResourceModel([
             'id' => 57242,
             'title' => 'spark',
             'tag' => 'spark is a performance profiler for Minecraft clients, servers and proxies.',
@@ -93,31 +93,31 @@ spark\'s profiler can be used to diagnose performance issues: "lag", low tick ra
 
     public function testExtendsModel(): void
     {
-        $project = new Project($this->apiClient, $this->getResourceModel());
+        $resource = new Resource($this->apiClient, $this->getResourceModel());
 
-        $this->assertInstanceOf(Resource::class, $project);
-        $this->assertSame(57242, $project->getId());
-        $this->assertSame("spark", $project->getTitle());
-        $this->assertSame("1.10.119", $project->getCurrentVersion());
+        $this->assertInstanceOf(ResourceModel::class, $resource);
+        $this->assertSame(57242, $resource->getId());
+        $this->assertSame("spark", $resource->getTitle());
+        $this->assertSame("1.10.119", $resource->getCurrentVersion());
     }
 
     public function testModelGettersDoNotSendRequests(): void
     {
         // the mock handler has no responses, so every request would fail
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create(new MockHandler())]));
-        $project = new Project($this->apiClient, $this->getResourceModel());
+        $resource = new Resource($this->apiClient, $this->getResourceModel());
 
-        $this->assertInstanceOf(ResourceAuthor::class, $project->getAuthor());
-        $this->assertSame("Luck", $project->getAuthor()->getUsername());
-        $this->assertInstanceOf(ResourceCategory::class, $project->getCategory());
-        $this->assertSame("Tools and Utilities", $project->getCategory()->getTitle());
+        $this->assertInstanceOf(ResourceAuthor::class, $resource->getAuthor());
+        $this->assertSame("Luck", $resource->getAuthor()->getUsername());
+        $this->assertInstanceOf(ResourceCategory::class, $resource->getCategory());
+        $this->assertSame("Tools and Utilities", $resource->getCategory()->getTitle());
     }
 
     public function testGetCategoryType(): void
     {
-        $project = new Project($this->apiClient, $this->getResourceModel());
+        $resource = new Resource($this->apiClient, $this->getResourceModel());
 
-        $this->assertSame(Category::SPIGOT_TOOLS_AND_UTILITIES, $project->getCategoryType());
+        $this->assertSame(Category::SPIGOT_TOOLS_AND_UTILITIES, $resource->getCategoryType());
     }
 
     /**
@@ -129,9 +129,9 @@ spark\'s profiler can be used to diagnose performance issues: "lag", low tick ra
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getAuthor.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
-        $project = new Project($this->apiClient, $this->getResourceModel());
+        $resource = new Resource($this->apiClient, $this->getResourceModel());
 
-        $author = $project->fetchAuthor();
+        $author = $resource->fetchAuthor();
         $this->assertNotNull($author);
         $this->assertEquals(100356, $author->getId());
         $this->assertEquals("Luck", $author->getUsername());
@@ -145,21 +145,21 @@ spark\'s profiler can be used to diagnose performance issues: "lag", low tick ra
     /**
      * @throws ApiException
      */
-    public function testFetchVersions(): void
+    public function testFetchResourceUpdates(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceUpdates.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
-        $project = new Project($this->apiClient, $this->getResourceModel());
+        $resource = new Resource($this->apiClient, $this->getResourceModel());
 
-        $versions = $project->fetchVersions();
-        $this->assertNotNull($versions);
-        $this->assertNotEmpty($versions);
+        $resourceUpdates = $resource->fetchResourceUpdates();
+        $this->assertNotNull($resourceUpdates);
+        $this->assertNotEmpty($resourceUpdates);
 
-        foreach ($versions as $version) {
-            $this->assertValidVersion($version);
-            $this->assertEquals($project->getId(), $version->getProjectId());
+        foreach ($resourceUpdates as $resourceUpdate) {
+            $this->assertValidResourceUpdate($resourceUpdate);
+            $this->assertEquals($resource->getId(), $resourceUpdate->getResourceId());
         }
     }
 
@@ -172,13 +172,13 @@ spark\'s profiler can be used to diagnose performance issues: "lag", low tick ra
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceVersions.json")),
         ]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
-        $project = new Project($this->apiClient, $this->getResourceModel());
+        $resource = new Resource($this->apiClient, $this->getResourceModel());
 
-        $resourceVersions = $project->fetchResourceVersions();
+        $resourceVersions = $resource->fetchResourceVersions();
         $this->assertNotEmpty($resourceVersions);
 
         foreach ($resourceVersions as $resourceVersion) {
-            $this->assertSame($project->getId(), $resourceVersion->getProjectId());
+            $this->assertSame($resource->getId(), $resourceVersion->getResourceId());
         }
     }
 }

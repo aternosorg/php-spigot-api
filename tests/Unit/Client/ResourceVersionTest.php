@@ -35,10 +35,10 @@ class ResourceVersionTest extends TestCase
         $this->assertSame(224387, $resourceVersion->getId());
     }
 
-    public function testGetProjectId(): void
+    public function testGetResourceId(): void
     {
         $resourceVersion = new ResourceVersion($this->apiClient, $this->getResourceVersionModel());
-        $this->assertSame(57242, $resourceVersion->getProjectId());
+        $this->assertSame(57242, $resourceVersion->getResourceId());
     }
 
     public function testHasUpdate(): void
@@ -50,7 +50,7 @@ class ResourceVersionTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testFetchProject(): void
+    public function testFetchResource(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResource.json")),
@@ -58,15 +58,15 @@ class ResourceVersionTest extends TestCase
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
         $resourceVersion = new ResourceVersion($this->apiClient, $this->getResourceVersionModel());
 
-        $project = $resourceVersion->fetchProject();
-        $this->assertSame(57242, $project->getId());
-        $this->assertSame("spark", $project->getTitle());
+        $resource = $resourceVersion->fetchResource();
+        $this->assertSame(57242, $resource->getId());
+        $this->assertSame("spark", $resource->getTitle());
     }
 
     /**
      * @throws ApiException
      */
-    public function testFetchUpdate(): void
+    public function testFetchResourceUpdate(): void
     {
         $handler = new MockHandler([
             new Response(200, [], file_get_contents(__DIR__ . "/Fixtures/getResourceUpdate.json")),
@@ -74,7 +74,7 @@ class ResourceVersionTest extends TestCase
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
         $resourceVersion = new ResourceVersion($this->apiClient, $this->getResourceVersionModel());
 
-        $update = $resourceVersion->fetchUpdate();
+        $update = $resourceVersion->fetchResourceUpdate();
         $this->assertNotNull($update);
         $this->assertSame(227294, $update->getId());
         $this->assertSame("spark", $update->getTitle());
@@ -83,13 +83,13 @@ class ResourceVersionTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testFetchUpdateWithoutUpdateSendsNoRequest(): void
+    public function testFetchResourceUpdateWithoutUpdateSendsNoRequest(): void
     {
         // an empty mock handler throws if a request is sent
         $handler = new MockHandler([]);
         $this->apiClient->setHttpClient(new Client(['handler' => HandlerStack::create($handler)]));
         $resourceVersion = new ResourceVersion($this->apiClient, $this->getResourceVersionModel(null));
 
-        $this->assertNull($resourceVersion->fetchUpdate());
+        $this->assertNull($resourceVersion->fetchResourceUpdate());
     }
 }

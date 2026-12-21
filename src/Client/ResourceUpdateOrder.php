@@ -3,9 +3,9 @@
 namespace Aternos\SpigotApi\Client;
 
 /**
- * Fields that versions can be ordered by.
+ * Fields that resource updates can be ordered by.
  */
-enum VersionOrder: string
+enum ResourceUpdateOrder: string
 {
     case ID = "id";
 

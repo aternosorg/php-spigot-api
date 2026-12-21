@@ -2,28 +2,28 @@
 
 namespace Aternos\SpigotApi\Client\List;
 
-use Aternos\SpigotApi\Client\Project;
-use Aternos\SpigotApi\Client\ProjectOrder;
+use Aternos\SpigotApi\Client\Resource;
+use Aternos\SpigotApi\Client\ResourceOrder;
 use Aternos\SpigotApi\Client\SortDirection;
 use Aternos\SpigotApi\Client\SpigotAPIClient;
-use Aternos\SpigotApi\Model\Resource;
+use Aternos\SpigotApi\Model\Resource as ResourceModel;
 
 /**
- * @extends PaginatedList<Project>
+ * @extends PaginatedList<Resource>
  */
-class PaginatedProjectList extends PaginatedList
+class PaginatedResourceList extends PaginatedList
 {
 
     protected SpigotAPIClient $client;
-    protected ?ProjectOrder $order;
+    protected ?ResourceOrder $order;
     protected ?SortDirection $direction;
     protected ?int $limit;
 
     /**
      * @param SpigotAPIClient $client
      * @param int $page
-     * @param Resource[] $resources
-     * @param ProjectOrder|null $order
+     * @param ResourceModel[] $resources
+     * @param ResourceOrder|null $order
      * @param SortDirection|null $direction
      * @param int|null $limit
      */
@@ -31,7 +31,7 @@ class PaginatedProjectList extends PaginatedList
         SpigotAPIClient $client,
         int             $page,
         array           $resources,
-        ?ProjectOrder   $order = null,
+        ?ResourceOrder  $order = null,
         ?SortDirection  $direction = null,
         ?int            $limit = null,
     )
@@ -42,13 +42,13 @@ class PaginatedProjectList extends PaginatedList
         $this->limit = $limit;
 
         $hits = count($resources);
-        $projects = array_map(fn(Resource $resource) => new Project($this->client, $resource), $resources);
+        $wrappedResources = array_map(fn(ResourceModel $resource) => new Resource($this->client, $resource), $resources);
 
-        parent::__construct($page, $hits, $projects);
+        parent::__construct($page, $hits, $wrappedResources);
     }
 
     public function getPage(int $page): static
     {
-        return $this->client->listProjects($page, $this->order, $this->direction, $this->limit);
+        return $this->client->listResources($page, $this->order, $this->direction, $this->limit);
     }
 }

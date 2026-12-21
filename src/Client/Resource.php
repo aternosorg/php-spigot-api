@@ -3,23 +3,23 @@
 namespace Aternos\SpigotApi\Client;
 
 use Aternos\SpigotApi\ApiException;
+use Aternos\SpigotApi\Client\List\PaginatedResourceUpdateList;
 use Aternos\SpigotApi\Client\List\PaginatedResourceVersionList;
-use Aternos\SpigotApi\Client\List\PaginatedVersionList;
-use Aternos\SpigotApi\Model\Resource;
+use Aternos\SpigotApi\Model\Resource as ResourceModel;
 
-class Project extends Resource
+class Resource extends ResourceModel
 {
 
     public function __construct(
         protected SpigotAPIClient $client,
-        Resource                  $data
+        ResourceModel             $data
     )
     {
         parent::__construct($data->container);
     }
 
     /**
-     * Get the ID of the project.
+     * Get the ID of the resource.
      *
      * @return int
      */
@@ -29,7 +29,7 @@ class Project extends Resource
     }
 
     /**
-     * Get the category of the project.
+     * Get the category of the resource.
      *
      * @return Category
      */
@@ -39,7 +39,7 @@ class Project extends Resource
     }
 
     /**
-     * Fetch the author of this project from the API.
+     * Fetch the author of this resource from the API.
      *
      * This sends a request to the SpigotMC API every time it is called.
      *
@@ -52,29 +52,29 @@ class Project extends Resource
     }
 
     /**
-     * Fetch the versions of this project from the API (paginated).
+     * Fetch the resource updates of this resource from the API (paginated).
      *
      * This sends a request to the SpigotMC API every time it is called.
      *
      * @param int $page
-     * @param VersionOrder|null $order Field to order the results by. When null, the API default (id) is used.
+     * @param ResourceUpdateOrder|null $order Field to order the results by. When null, the API default (id) is used.
      * @param SortDirection|null $direction Direction to order the results by. When null, the API default (asc) is used.
      * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
-     * @return PaginatedVersionList
+     * @return PaginatedResourceUpdateList
      * @throws ApiException
      */
-    public function fetchVersions(
-        int            $page = 1,
-        ?VersionOrder  $order = null,
-        ?SortDirection $direction = null,
-        ?int           $limit = null,
-    ): PaginatedVersionList
+    public function fetchResourceUpdates(
+        int                  $page = 1,
+        ?ResourceUpdateOrder $order = null,
+        ?SortDirection       $direction = null,
+        ?int                 $limit = null,
+    ): PaginatedResourceUpdateList
     {
-        return $this->client->getProjectVersions($this->getId(), $page, $order, $direction, $limit);
+        return $this->client->getResourceUpdates($this->getId(), $page, $order, $direction, $limit);
     }
 
     /**
-     * Fetch the resource versions of this project from the API (paginated), including versions without an update.
+     * Fetch the resource versions of this resource from the API (paginated), including versions without an update.
      *
      * This sends a request to the SpigotMC API every time it is called.
      *
@@ -92,6 +92,6 @@ class Project extends Resource
         ?int                  $limit = null,
     ): PaginatedResourceVersionList
     {
-        return $this->client->getProjectResourceVersions($this->getId(), $page, $order, $direction, $limit);
+        return $this->client->getResourceVersions($this->getId(), $page, $order, $direction, $limit);
     }
 }

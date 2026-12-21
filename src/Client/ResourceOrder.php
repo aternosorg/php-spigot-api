@@ -3,9 +3,9 @@
 namespace Aternos\SpigotApi\Client;
 
 /**
- * Fields that projects can be ordered by.
+ * Fields that resources can be ordered by.
  */
-enum ProjectOrder: string
+enum ResourceOrder: string
 {
     case ID = "id";
 

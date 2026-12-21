@@ -4,12 +4,12 @@ namespace Aternos\SpigotApi\Tests\Integration\Client;
 
 use Aternos\SpigotApi\ApiException;
 use Aternos\SpigotApi\Client\Category;
-use Aternos\SpigotApi\Client\Project;
+use Aternos\SpigotApi\Client\Resource;
 use Aternos\SpigotApi\Tests\TestCase;
 
-class ProjectTest extends TestCase
+class ResourceTest extends TestCase
 {
-    protected ?Project $project = null;
+    protected ?Resource $resource = null;
 
     /**
      * @throws ApiException
@@ -18,17 +18,17 @@ class ProjectTest extends TestCase
     {
         parent::setUp();
         // Spark by Luck
-        $this->project = $this->apiClient->getProject(57242);
+        $this->resource = $this->apiClient->getResource(57242);
     }
 
     public function testGetCategoryType(): void
     {
-        $resourceCategory = $this->project->getCategory();
+        $resourceCategory = $this->resource->getCategory();
         $this->assertEquals(15, $resourceCategory->getId());
         $this->assertEquals("Tools and Utilities", $resourceCategory->getTitle());
         $this->assertEquals("", $resourceCategory->getDescription());
 
-        $category = $this->project->getCategoryType();
+        $category = $this->resource->getCategoryType();
         $this->assertEquals(Category::SPIGOT_TOOLS_AND_UTILITIES, $category);
     }
 
@@ -38,7 +38,7 @@ class ProjectTest extends TestCase
     public function testFetchAuthor(): void
     {
         // Luck
-        $author = $this->project->fetchAuthor();
+        $author = $this->resource->fetchAuthor();
         $this->assertNotNull($author);
         $this->assertValidAuthor($author);
 
@@ -53,15 +53,15 @@ class ProjectTest extends TestCase
     /**
      * @throws ApiException
      */
-    public function testFetchVersions(): void
+    public function testFetchResourceUpdates(): void
     {
-        $versions = $this->project->fetchVersions();
-        $this->assertNotNull($versions);
-        $this->assertNotEmpty($versions);
+        $resourceUpdates = $this->resource->fetchResourceUpdates();
+        $this->assertNotNull($resourceUpdates);
+        $this->assertNotEmpty($resourceUpdates);
 
-        foreach ($versions as $version) {
-            $this->assertValidVersion($version);
-            $this->assertEquals($this->project->getId(), $version->getProjectId());
+        foreach ($resourceUpdates as $resourceUpdate) {
+            $this->assertValidResourceUpdate($resourceUpdate);
+            $this->assertEquals($this->resource->getId(), $resourceUpdate->getResourceId());
         }
     }
 

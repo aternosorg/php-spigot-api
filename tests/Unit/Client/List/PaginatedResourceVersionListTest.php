@@ -34,7 +34,7 @@ class PaginatedResourceVersionListTest extends TestCase
         $page2 = new PaginatedResourceVersionList($mockedApiClient, 100, 2, [new ResourceVersionModel(['id' => 2, 'resource_id' => 100])], ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC);
 
         $mockedApiClient->expects($this->once())
-            ->method('getProjectResourceVersions')
+            ->method('getResourceVersions')
             ->with(100, 2, ResourceVersionOrder::RELEASE_DATE, SortDirection::DESC)
             ->willReturn($page2);
 
@@ -50,7 +50,7 @@ class PaginatedResourceVersionListTest extends TestCase
         $page3 = new PaginatedResourceVersionList($mockedApiClient, 100, 3, []);
 
         $mockedApiClient->expects($this->exactly(2))
-            ->method('getProjectResourceVersions')
+            ->method('getResourceVersions')
             ->willReturnOnConsecutiveCalls($page2, $page3);
 
         $this->assertCount(2, $page1->getResultsFromFollowingPages());

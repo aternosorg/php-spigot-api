@@ -3,7 +3,7 @@
 namespace Aternos\SpigotApi\Client;
 
 use Aternos\SpigotApi\ApiException;
-use Aternos\SpigotApi\Client\List\PaginatedAuthorProjectList;
+use Aternos\SpigotApi\Client\List\PaginatedAuthorResourceList;
 use Aternos\SpigotApi\Model\Author as AuthorModel;
 
 class Author extends AuthorModel
@@ -28,17 +28,17 @@ class Author extends AuthorModel
     }
 
     /**
-     * Fetch the projects of this author from the API (paginated).
+     * Fetch the resources of this author from the API (paginated).
      *
      * This sends a request to the SpigotMC API every time it is called.
      *
      * @param int $page
      * @param int|null $limit Number of results per page, from 1 to 20. When null, the API default (10) is used.
-     * @return PaginatedAuthorProjectList
+     * @return PaginatedAuthorResourceList
      * @throws ApiException
      */
-    public function fetchProjects(int $page = 1, ?int $limit = null): PaginatedAuthorProjectList
+    public function fetchResources(int $page = 1, ?int $limit = null): PaginatedAuthorResourceList
     {
-        return $this->client->getAuthorProjects($this->getId(), $page, $limit);
+        return $this->client->getResourcesByAuthor($this->getId(), $page, $limit);
     }
 }

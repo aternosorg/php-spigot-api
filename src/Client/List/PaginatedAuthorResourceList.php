@@ -2,14 +2,14 @@
 
 namespace Aternos\SpigotApi\Client\List;
 
-use Aternos\SpigotApi\Client\Project;
+use Aternos\SpigotApi\Client\Resource;
 use Aternos\SpigotApi\Client\SpigotAPIClient;
-use Aternos\SpigotApi\Model\Resource;
+use Aternos\SpigotApi\Model\Resource as ResourceModel;
 
 /**
- * @extends PaginatedList<Project>
+ * @extends PaginatedList<Resource>
  */
-class PaginatedAuthorProjectList extends PaginatedList
+class PaginatedAuthorResourceList extends PaginatedList
 {
 
     protected SpigotAPIClient $client;
@@ -20,7 +20,7 @@ class PaginatedAuthorProjectList extends PaginatedList
      * @param SpigotAPIClient $client
      * @param int $authorId
      * @param int $page
-     * @param Resource[] $resources
+     * @param ResourceModel[] $resources
      * @param int|null $limit
      */
     public function __construct(
@@ -36,13 +36,13 @@ class PaginatedAuthorProjectList extends PaginatedList
         $this->limit = $limit;
 
         $hits = count($resources);
-        $projects = array_map(fn(Resource $resource) => new Project($this->client, $resource), $resources);
+        $wrappedResources = array_map(fn(ResourceModel $resource) => new Resource($this->client, $resource), $resources);
 
-        parent::__construct($page, $hits, $projects);
+        parent::__construct($page, $hits, $wrappedResources);
     }
 
     public function getPage(int $page): static
     {
-        return $this->client->getAuthorProjects($this->authorId, $page, $this->limit);
+        return $this->client->getResourcesByAuthor($this->authorId, $page, $this->limit);
     }
 }
