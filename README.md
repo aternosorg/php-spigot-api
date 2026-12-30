@@ -408,11 +408,10 @@ Update the generated code by installing the [openapi generator](https://openapi-
 composer generate
 ```
 
-This runs `openapi-generator generate -c config.yaml` and patches the generated code afterwards.
-The endpoints of the Spigot API are defined as `/index.php?action=...`, so all other query parameters have to be appended with `&`, but the generator uses `?`.
-The script `scripts/patch-generated-code.php` replaces every `"?{$query}"` with `"&{$query}"` in `src/Api/DefaultApi.php`.
-If the code was generated without `composer generate`, run `composer patch-generated-code` afterwards.
-The unit test `testQueryParametersAreAppendedToTheActionParameter` fails if this patch is missing.
+This runs `openapi-generator generate -c config.yaml`.
+Version 7.29.0 or newer of the generator is required.
+The endpoints of the Spigot API are defined as `/index.php?action=...`, and older versions append all other query parameters with a second `?` instead of `&`.
+The unit test `testQueryParametersAreAppendedToTheActionParameter` fails if the code was generated with an older version.
 
 ## Tests
 This project provides two kinds of automated tests:

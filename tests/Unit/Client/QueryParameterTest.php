@@ -17,9 +17,8 @@ class QueryParameterTest extends TestCase
 {
     /**
      * The endpoints of the Spigot API are defined as "/index.php?action=...", so all other
-     * query parameters have to be appended with "&". The generated code uses "?", which is
-     * patched in src/Api/DefaultApi.php. This test fails if the patch gets lost when the
-     * code is regenerated.
+     * query parameters have to be appended with "&". The OpenAPI generator does this since
+     * version 7.29.0. This test fails if the code is regenerated with an older version.
      *
      * @throws ApiException
      */
